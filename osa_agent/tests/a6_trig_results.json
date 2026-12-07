@@ -1,0 +1,180 @@
+{
+  "results": [
+    {
+      "group": "ГРАДУСЫ",
+      "question": "Чему равен косинус 50 градусов?",
+      "expected": 0.6427876096865394,
+      "tolerance": 0.001,
+      "found_value": 0.6428,
+      "value_ok": true,
+      "expression_ok": true,
+      "expression_rule": "перевод градусов есть",
+      "used_radians": true,
+      "expressions": [
+        "cos(radians(50))"
+      ],
+      "calculator_results": [
+        "{\"ok\": true, \"result\": \"0.6427876096865394\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}"
+      ],
+      "final": "Косинус 50 градусов равен примерно 0.6428.",
+      "agent_ok": true,
+      "steps": 1,
+      "duration_s": 3.43,
+      "pass": true
+    },
+    {
+      "group": "ГРАДУСЫ",
+      "question": "Чему равен синус 30 градусов?",
+      "expected": 0.49999999999999994,
+      "tolerance": 0.001,
+      "found_value": 0.5,
+      "value_ok": true,
+      "expression_ok": true,
+      "expression_rule": "перевод градусов есть",
+      "used_radians": true,
+      "expressions": [
+        "sin(radians(30))"
+      ],
+      "calculator_results": [
+        "{\"ok\": true, \"result\": \"0.6427876096865394\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.49999999999999994\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}"
+      ],
+      "final": "Синус 30 градусов равен примерно 0.5.",
+      "agent_ok": true,
+      "steps": 1,
+      "duration_s": 4.13,
+      "pass": true
+    },
+    {
+      "group": "ГРАДУСЫ",
+      "question": "Чему равен тангенс 45 градусов?",
+      "expected": 0.9999999999999999,
+      "tolerance": 0.001,
+      "found_value": 1.0,
+      "value_ok": true,
+      "expression_ok": true,
+      "expression_rule": "перевод градусов есть",
+      "used_radians": true,
+      "expressions": [
+        "tan(radians(45))"
+      ],
+      "calculator_results": [
+        "{\"ok\": true, \"result\": \"0.6427876096865394\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.49999999999999994\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.9999999999999999\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.06}}"
+      ],
+      "final": "Тангенс 45 градусов равен примерно 1.",
+      "agent_ok": true,
+      "steps": 1,
+      "duration_s": 4.03,
+      "pass": true
+    },
+    {
+      "group": "ГРАДУСЫ",
+      "question": "Найди угол в градусах, синус которого равен 0.5",
+      "expected": 30.000000000000004,
+      "tolerance": 0.001,
+      "found_value": 30.0,
+      "value_ok": true,
+      "expression_ok": true,
+      "expression_rule": "перевод градусов есть",
+      "used_radians": true,
+      "expressions": [
+        "degrees(asin(0.5))"
+      ],
+      "calculator_results": [
+        "{\"ok\": true, \"result\": \"0.6427876096865394\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.49999999999999994\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.9999999999999999\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.06}}",
+        "{\"ok\": true, \"result\": \"30.000000000000004\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}"
+      ],
+      "final": "Угол в градусах, синус которого равен 0.5, равен примерно 30 градусам.",
+      "agent_ok": true,
+      "steps": 1,
+      "duration_s": 4.64,
+      "pass": true
+    },
+    {
+      "group": "ГРАДУСЫ",
+      "question": "Чему равен косинус 60 градусов?",
+      "expected": 0.5000000000000001,
+      "tolerance": 0.001,
+      "found_value": 0.5,
+      "value_ok": true,
+      "expression_ok": true,
+      "expression_rule": "перевод градусов есть",
+      "used_radians": true,
+      "expressions": [
+        "cos(radians(60))"
+      ],
+      "calculator_results": [
+        "{\"ok\": true, \"result\": \"0.6427876096865394\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.49999999999999994\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.9999999999999999\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.06}}",
+        "{\"ok\": true, \"result\": \"30.000000000000004\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.5000000000000001\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.06}}"
+      ],
+      "final": "Косинус 60 градусов равен примерно 0.5.",
+      "agent_ok": true,
+      "steps": 1,
+      "duration_s": 4.53,
+      "pass": true
+    },
+    {
+      "group": "РАДИАНЫ",
+      "question": "Чему равен косинус 1 радиана?",
+      "expected": 0.5403023058681398,
+      "tolerance": 0.001,
+      "found_value": 0.5403,
+      "value_ok": true,
+      "expression_ok": true,
+      "expression_rule": "угол взят напрямую (без перевода)",
+      "used_radians": true,
+      "expressions": [
+        "cos(1)"
+      ],
+      "calculator_results": [
+        "{\"ok\": true, \"result\": \"0.6427876096865394\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.49999999999999994\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.9999999999999999\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.06}}",
+        "{\"ok\": true, \"result\": \"30.000000000000004\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.5000000000000001\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.06}}",
+        "{\"ok\": true, \"result\": \"0.5403023058681398\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.07}}"
+      ],
+      "final": "Косинус 1 радиана равен примерно 0.5403.",
+      "agent_ok": true,
+      "steps": 1,
+      "duration_s": 4.22,
+      "pass": true
+    },
+    {
+      "group": "РАДИАНЫ",
+      "question": "Чему равен синус 0.5 радиана?",
+      "expected": 0.479425538604203,
+      "tolerance": 0.001,
+      "found_value": 0.4794,
+      "value_ok": true,
+      "expression_ok": true,
+      "expression_rule": "угол взят напрямую (без перевода)",
+      "used_radians": true,
+      "expressions": [
+        "sin(0.5)"
+      ],
+      "calculator_results": [
+        "{\"ok\": true, \"result\": \"0.6427876096865394\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.49999999999999994\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.9999999999999999\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.06}}",
+        "{\"ok\": true, \"result\": \"30.000000000000004\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.05}}",
+        "{\"ok\": true, \"result\": \"0.5000000000000001\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.06}}",
+        "{\"ok\": true, \"result\": \"0.5403023058681398\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.07}}",
+        "{\"ok\": true, \"result\": \"0.479425538604203\", \"truncated\": false, \"meta\": {\"duration_ms\": 0.04}}"
+      ],
+      "final": "Синус 0.5 радиана равен примерно 0.4794.",
+      "agent_ok": true,
+      "steps": 1,
+      "duration_s": 4.56,
+      "pass": true
+    }
+  ],
+  "score": "7/7"
+}

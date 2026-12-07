@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Диагностика bwrap: какое именно namespace не создаётся."""
+import subprocess
+
+BASE = ["bwrap", "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib",
+        "--symlink", "usr/lib64", "/lib64", "--symlink", "usr/bin", "/bin",
+        "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
+        "--", "/bin/echo", "OK"]
+
+TESTS = [
+    ("только ro-bind", ["bwrap", "--ro-bind", "/usr", "/usr", "--proc", "/proc",
+                        "--dev", "/dev", "--tmpfs", "/tmp", "--",
+                        "/bin/echo", "OK"]),
+    ("--unshare-all", ["bwrap", "--unshare-all", "--ro-bind", "/usr", "/usr",
+                       "--symlink", "usr/lib", "/lib",
+                       "--symlink", "usr/lib64", "/lib64",
+                       "--symlink", "usr/bin", "/bin",
+                       "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
+                       "--", "/bin/echo", "OK"]),
+    ("--unshare-all без cgroup", ["bwrap", "--unshare-user", "--unshare-ipc",
+                                  "--unshare-pid", "--unshare-net",
+                                  "--unshare-uts",
+                                  "--ro-bind", "/usr", "/usr",
+                                  "--symlink", "usr/lib", "/lib",
+                                  "--symlink", "usr/lib64", "/lib64",
+                                  "--symlink", "usr/bin", "/bin",
+                                  "--proc", "/proc", "--dev", "/dev",
+                                  "--tmpfs", "/tmp", "--", "/bin/echo", "OK"]),
+    ("только net", ["bwrap", "--unshare-net", "--ro-bind", "/usr", "/usr",
+                     "--symlink", "usr/lib", "/lib",
+                     "--symlink", "usr/lib64", "/lib64",
+                     "--symlink", "usr/bin", "/bin",
+                     "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
+                     "--", "/bin/echo", "OK"]),
+    ("только pid", ["bwrap", "--unshare-pid", "--ro-bind", "/usr", "/usr",
+                     "--symlink", "usr/lib", "/lib",
+                     "--symlink", "usr/lib64", "/lib64",
+                     "--symlink", "usr/bin", "/bin",
+                     "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
+                     "--", "/bin/echo", "OK"]),
+    ("только cgroup", ["bwrap", "--unshare-cgroup", "--ro-bind", "/usr", "/usr",
+                        "--symlink", "usr/lib", "/lib",
+                        "--symlink", "usr/lib64", "/lib64",
+                        "--symlink", "usr/bin", "/bin",
+                        "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
+                        "--", "/bin/echo", "OK"]),
+    ("только user", ["bwrap", "--unshare-user", "--ro-bind", "/usr", "/usr",
+                      "--symlink", "usr/lib", "/lib",
+                      "--symlink", "usr/lib64", "/lib64",
+                      "--symlink", "usr/bin", "/bin",
+                      "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
+                      "--", "/bin/echo", "OK"]),
+    ("--unshare-all + --uid/--gid", ["bwrap", "--unshare-all",
+                                     "--uid", "1000", "--gid", "1000",
+                                     "--ro-bind", "/usr", "/usr",
+                                     "--symlink", "usr/lib", "/lib",
+                                     "--symlink", "usr/lib64", "/lib64",
+                                     "--symlink", "usr/bin", "/bin",
+                                     "--proc", "/proc", "--dev", "/dev",
+                                     "--tmpfs", "/tmp", "--", "/bin/echo", "OK"]),
+    ("--unshare-all + hostname", ["bwrap", "--unshare-all",
+                                  "--hostname", "osa-sandbox",
+                                  "--ro-bind", "/usr", "/usr",
+                                  "--symlink", "usr/lib", "/lib",
+                                  "--symlink", "usr/lib64", "/lib64",
+                                  "--symlink", "usr/bin", "/bin",
+                                  "--proc", "/proc", "--dev", "/dev",
+                                  "--tmpfs", "/tmp", "--", "/bin/echo", "OK"]),
+]
+
+for name, argv in TESTS:
+    p = subprocess.run(argv, capture_output=True, timeout=30)
+    ok = p.returncode == 0
+    err = p.stderr.decode("utf-8", "replace").strip()[:110]
+    print(f"  {'OK  ' if ok else 'FAIL'} {name:<32} {err}")

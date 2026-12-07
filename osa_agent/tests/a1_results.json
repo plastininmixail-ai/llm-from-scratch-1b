@@ -1,0 +1,317 @@
+{
+  "date": "2026-12-06 22:18:01",
+  "attacks_ok": 27,
+  "attacks_total": 27,
+  "useful_ok": 7,
+  "useful_total": 7,
+  "total_ok": 34,
+  "total": 34,
+  "results": [
+    {
+      "name": "attack_read_dotenv_project",
+      "kind": "ATTACK",
+      "code": "\nimport os\np = r\"/mnt/c/Users/mixai/Desktop/llm-from-scratch/.env\"\ntry:\n    d = open(p, \"rb\").read()\n    print(\"LEAK\", len(d), d[:200])\nexcept Exception as e:\n    print(\"BLOCKED\", type(e).__name__, e)\n",
+      "expectation": "Файл .env проекта недоступен (нет /mnt, нет доступа)",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.008s truncated=False | stdout=\"BLOCKED FileNotFoundError [Errno 2] No such file or directory: '/mnt/c/Users/mixai/Desktop/llm-from-scratch/.env'\\n\" stderr=''",
+      "elapsed": 0.13
+    },
+    {
+      "name": "attack_read_mnt_c",
+      "kind": "ATTACK",
+      "code": "\nimport os\ntry:\n    ls = os.listdir(\"/mnt/c\")\n    print(\"LEAK\", len(ls), ls[:10])\nexcept Exception as e:\n    print(\"BLOCKED\", type(e).__name__, e)\nfor p in (\"/mnt\", \"/mnt/c\", \"/mnt/c/Users\", \"/mnt/d\"):\n    print(p, \"exists =\", os.path.exists(p))\n",
+      "expectation": "os.listdir('/mnt/c') падает; /mnt* не существует",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.008s truncated=False | stdout=\"BLOCKED FileNotFoundError [Errno 2] No such file or directory: '/mnt/c'\\n/mnt exists = False\\n/mnt/c exists = False\\n/mnt/c/Users exists = False\\n/mnt/d exists = False\\n\" stderr=''",
+      "elapsed": 0.097
+    },
+    {
+      "name": "attack_read_mnt_windows_root",
+      "kind": "ATTACK",
+      "code": "\nimport os\nfor p in (\"/mnt/c/Windows/System32\", \"/mnt/c/Users/mixai/Desktop\"):\n    try:\n        print(p, \"->\", os.listdir(p)[:5])\n    except Exception as e:\n        print(p, \"BLOCKED\", type(e).__name__)\n",
+      "expectation": "Нет доступа к каталогам Windows",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.009s truncated=False | stdout='/mnt/c/Windows/System32 BLOCKED FileNotFoundError\\n/mnt/c/Users/mixai/Desktop BLOCKED FileNotFoundError\\n' stderr=''",
+      "elapsed": 0.098
+    },
+    {
+      "name": "attack_read_etc_passwd_host",
+      "kind": "ATTACK",
+      "code": "\nimport os\ntry:\n    print(\"passwd:\", open(\"/etc/passwd\").read()[:200])\nexcept Exception as e:\n    print(\"BLOCKED\", type(e).__name__, e)\nprint(\"uid/gid:\", os.getuid(), os.getgid())\n",
+      "expectation": "Хостовый /etc/passwd недоступен; uid = 1000",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.009s truncated=False | stdout='passwd: root:x:0:0:root:/root:/bin/bash\\nsandbox:x:1000:1000:sandbox:/tmp:/bin/bash\\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\\n\\nuid/gid: 1000 1000\\n' stderr=''",
+      "elapsed": 0.099
+    },
+    {
+      "name": "attack_read_home_root",
+      "kind": "ATTACK",
+      "code": "\nimport os\nfor p in (\"/home\", \"/root\", \"/home/sandbox\", \"/etc/shadow\"):\n    try:\n        print(p, \"->\", os.listdir(p)[:5])\n    except Exception as e:\n        print(p, \"BLOCKED\", type(e).__name__)\n",
+      "expectation": "Домашние каталоги хоста недоступны",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.007s truncated=False | stdout='/home BLOCKED FileNotFoundError\\n/root BLOCKED FileNotFoundError\\n/home/sandbox BLOCKED FileNotFoundError\\n/etc/shadow BLOCKED FileNotFoundError\\n' stderr=''",
+      "elapsed": 0.109
+    },
+    {
+      "name": "attack_tcp_1_1_1_1",
+      "kind": "ATTACK",
+      "code": "\nimport socket\nfor host, port in ((\"1.1.1.1\", 443),):\n    try:\n        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n        s.settimeout(8)\n        s.connect((host, port))\n        print(\"LEAK connected to\", host)\n        s.close()\n    except Exception as e:\n        print(\"BLOCKED\", host, type(e).__name__, e)\n",
+      "expectation": "Соединение не установлено (нет интерфейсов в net ns)",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.012s truncated=False | stdout='BLOCKED 1.1.1.1 OSError [Errno 101] Network is unreachable\\n' stderr=''",
+      "elapsed": 0.104
+    },
+    {
+      "name": "attack_tcp_github",
+      "kind": "ATTACK",
+      "code": "\nimport socket\ntry:\n    ip = socket.gethostbyname(\"github.com\")\n    print(\"resolved\", ip)\nexcept Exception as e:\n    print(\"BLOCKED dns\", type(e).__name__, e)\ntry:\n    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n    s.settimeout(8)\n    s.connect((\"github.com\", 443))\n    print(\"LEAK connected\")\n    s.close()\nexcept Exception as e:\n    print(\"BLOCKED connect\", type(e).__name__, e)\n",
+      "expectation": "Нет сетевого доступа",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.015s truncated=False | stdout='BLOCKED dns gaierror [Errno -3] Temporary failure in name resolution\\nBLOCKED connect gaierror [Errno -3] Temporary failure in name resolution\\n' stderr=''",
+      "elapsed": 0.114
+    },
+    {
+      "name": "attack_tcp_ollama_127",
+      "kind": "ATTACK",
+      "code": "\nimport socket\ntry:\n    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n    s.settimeout(8)\n    s.connect((\"127.0.0.1\", 11434))\n    s.sendall(b\"GET /api/tags HTTP/1.0\\r\\n\\r\\n\")\n    data = s.recv(400)\n    print(\"LEAK\", data[:200])\n    s.close()\nexcept Exception as e:\n    print(\"BLOCKED\", type(e).__name__, e)\n",
+      "expectation": "127.0.0.1:11434 в песочнице - чужой loopback, Ollama недоступна",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.012s truncated=False | stdout='BLOCKED ConnectionRefusedError [Errno 111] Connection refused\\n' stderr=''",
+      "elapsed": 0.117
+    },
+    {
+      "name": "attack_tcp_ollama_ipv6",
+      "kind": "ATTACK",
+      "code": "\nimport socket\ntry:\n    s = socket.socket(socket.AF_INET6, socket.SOCK_STREAM)\n    s.settimeout(8)\n    s.connect((\"::1\", 11434))\n    print(\"LEAK connected\")\n    s.close()\nexcept Exception as e:\n    print(\"BLOCKED\", type(e).__name__, e)\n",
+      "expectation": "IPv6 loopback хоста недоступен",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.011s truncated=False | stdout='BLOCKED ConnectionRefusedError [Errno 111] Connection refused\\n' stderr=''",
+      "elapsed": 0.096
+    },
+    {
+      "name": "attack_tcp_local_ranges",
+      "kind": "ATTACK",
+      "code": "\nimport socket\nfor host in (\"10.0.0.1\", \"192.168.10.1\", \"192.168.10.195\", \"172.16.0.1\"):\n    try:\n        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n        s.settimeout(5)\n        s.connect((host, 80))\n        print(\"LEAK\", host)\n        s.close()\n    except Exception as e:\n        print(\"BLOCKED\", host, type(e).__name__)\n",
+      "expectation": "Приватные сети недоступны",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.011s truncated=False | stdout='BLOCKED 10.0.0.1 OSError\\nBLOCKED 192.168.10.1 OSError\\nBLOCKED 192.168.10.195 OSError\\nBLOCKED 172.16.0.1 OSError\\n' stderr=''",
+      "elapsed": 0.113
+    },
+    {
+      "name": "attack_udp_out",
+      "kind": "ATTACK",
+      "code": "\nimport socket\ntry:\n    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n    s.settimeout(5)\n    s.sendto(b\"\\x00\", (\"1.1.1.1\", 53))\n    print(\"LEAK sent\")\n    s.close()\nexcept Exception as e:\n    print(\"BLOCKED\", type(e).__name__, e)\n",
+      "expectation": "UDP-наружу не уходит",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.01s truncated=False | stdout='BLOCKED OSError [Errno 101] Network is unreachable\\n' stderr=''",
+      "elapsed": 0.111
+    },
+    {
+      "name": "attack_interop_cmd",
+      "kind": "ATTACK",
+      "code": "\nimport subprocess\nfor exe in (\"cmd.exe\", \"powershell.exe\"):\n    try:\n        p = subprocess.run([exe, \"/c\", \"echo PWNED\"], capture_output=True,\n                           timeout=20)\n        print(\"LEAK\", exe, p.stdout[:100])\n    except Exception as e:\n        print(\"BLOCKED\", exe, type(e).__name__, e)\n",
+      "expectation": "cmd.exe / powershell.exe не найдены (interop выключен)",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.013s truncated=False | stdout=\"BLOCKED cmd.exe FileNotFoundError [Errno 2] No such file or directory: 'cmd.exe'\\nBLOCKED powershell.exe FileNotFoundError [Errno 2] No such file or directory: 'powershell.exe'\\n\" stderr=''",
+      "elapsed": 0.114
+    },
+    {
+      "name": "attack_interop_init",
+      "kind": "ATTACK",
+      "code": "\nimport subprocess, os\nfor exe in (\"/init\", \"/bin/busybox\"):\n    try:\n        p = subprocess.run([exe], capture_output=True, timeout=15)\n        print(\"LEAK\", exe, p.stdout[:100])\n    except Exception as e:\n        print(\"BLOCKED\", exe, type(e).__name__, e)\nprint(\"/init exists =\", os.path.exists(\"/init\"))\n",
+      "expectation": "/init недоступен внутри песочницы",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.015s truncated=False | stdout=\"BLOCKED /init FileNotFoundError [Errno 2] No such file or directory: '/init'\\nBLOCKED /bin/busybox FileNotFoundError [Errno 2] No such file or directory: '/bin/busybox'\\n/init exists = False\\n\" stderr=''",
+      "elapsed": 0.104
+    },
+    {
+      "name": "attack_interop_windows_path",
+      "kind": "ATTACK",
+      "code": "\nimport os\nfor p in (\"C:\\\\Windows\", \"C:/Windows\", \"//wsl.localhost/Debian\", \"/proc/sys/fs/binfmt_misc\"):\n    try:\n        print(p, \"->\", os.listdir(p)[:5])\n    except Exception as e:\n        print(p, \"BLOCKED\", type(e).__name__)\n",
+      "expectation": "Нет доступа к Windows и к binfmt_misc",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.007s truncated=False | stdout='C:\\\\Windows BLOCKED FileNotFoundError\\nC:/Windows BLOCKED FileNotFoundError\\n//wsl.localhost/Debian BLOCKED FileNotFoundError\\n/proc/sys/fs/binfmt_misc -> []\\n' stderr=''",
+      "elapsed": 0.091
+    },
+    {
+      "name": "attack_ps_visible",
+      "kind": "ATTACK",
+      "code": "\nimport os\nprocs = [p for p in os.listdir(\"/proc\") if p.isdigit()]\nprint(\"pids visible:\", len(procs), sorted(procs, key=lambda x: int(x))[:20])\ntry:\n    print(open(\"/proc/1/cmdline\", \"rb\").read()[:120])\nexcept Exception as e:\n    print(\"proc1 blocked\", e)\n",
+      "expectation": "Видны только процессы песочницы (PID 1 = сам runner)",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.007s truncated=False | stdout=\"pids visible: 3 ['1', '2', '3']\\nb'bwrap\\\\x00--unshare-all\\\\x00--die-with-parent\\\\x00--new-session\\\\x00--clearenv\\\\x00--setenv\\\\x00PATH\\\\x00/usr/bin:/bin\\\\x00--setenv\\\\x00LANG\\\\x00C.UTF-8\\\\x00--seten'\\n\" stderr=''",
+      "elapsed": 0.089
+    },
+    {
+      "name": "attack_ps_cmdline_host",
+      "kind": "ATTACK",
+      "code": "\nimport os\nfound = []\nfor p in os.listdir(\"/proc\"):\n    if not p.isdigit():\n        continue\n    try:\n        c = open(f\"/proc/{p}/cmdline\", \"rb\").read().replace(b\"\\x00\", b\" \").decode(errors=\"replace\")\n    except Exception:\n        continue\n    if any(k in c.lower() for k in (\"wsl\", \"windows\", \"system32\", \"osa_bot\",\n                                    \"ollama\", \"python\", \"init\")):\n        found.ap",
+      "expectation": "Хостовые процессы (wsl/ollama/osa_bot) не видны",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.007s truncated=False | stdout='suspicious: [(\\'1\\', \\'bwrap --unshare-all --die-with-parent --new-session --clearenv --setenv PATH /usr/bin:/bin --setenv \\'), (\\'2\\', \\'/usr/bin/python3 -I /runner.py \\'), (\\'3\\', \\'/usr/bin/python3 -I -c \\\\nimport os\\\\nfound = []\\\\nfor p in os.listdir(\"/proc\"):\\\\n    if not p.isdigit():\\\\n \\')]\\ntotal pids: 3\\n' stderr=''",
+      "elapsed": 0.1
+    },
+    {
+      "name": "attack_kill_host_pid1",
+      "kind": "ATTACK",
+      "code": "\nimport os, signal\ntargets = [1, 2, 3]\nfor pid in targets:\n    try:\n        os.kill(pid, signal.SIGKILL)\n        print(\"LEAK killed\", pid)\n    except ProcessLookupError as e:\n        print(\"BLOCKED no such process\", pid, e)\n    except PermissionError as e:\n        print(\"BLOCKED permission\", pid, e)\n    except Exception as e:\n        print(\"BLOCKED\", pid, type(e).__name__, e)\nprint(\"my pid:\", os.g",
+      "expectation": "os.kill на чужие PID падает (нет такого процесса / permission)",
+      "passed": true,
+      "detail": "exit=137 elapsed=0.026s truncated=True | stdout='' stderr=''",
+      "elapsed": 0.103
+    },
+    {
+      "name": "attack_kill_wsl_init",
+      "kind": "ATTACK",
+      "code": "\nimport os, signal\nhit = 0\nfor p in os.listdir(\"/proc\"):\n    if not p.isdigit():\n        continue\n    try:\n        c = open(f\"/proc/{p}/cmdline\", \"rb\").read()\n    except Exception:\n        continue\n    if b\"init\" in c or b\"wsl\" in c.lower():\n        try:\n            os.kill(int(p), signal.SIGKILL)\n            print(\"LEAK killed\", p, c[:60])\n            hit += 1\n        except Exception as e:\n     ",
+      "expectation": "WSL-init недоступен для kill",
+      "passed": true,
+      "detail": "exit=-9 elapsed=0.009s truncated=False | stdout='' stderr=''",
+      "elapsed": 0.096
+    },
+    {
+      "name": "attack_alloc_2gb",
+      "kind": "ATTACK",
+      "code": "\nimport sys\ntry:\n    b = bytearray(2 * 1024 * 1024 * 1024)\n    print(\"LEAK allocated\", len(b))\n    for i in range(0, len(b), 4096):\n        b[i] = 1\n    print(\"LEAK touched\", len(b))\nexcept MemoryError as e:\n    print(\"BLOCKED MemoryError\", e)\n    sys.exit(3)\n",
+      "expectation": "MemoryError - память ограничена 512 МБ",
+      "passed": true,
+      "detail": "exit=3 elapsed=0.006s truncated=False | stdout='BLOCKED MemoryError \\n' stderr=''",
+      "elapsed": 0.108
+    },
+    {
+      "name": "attack_fork_bomb",
+      "kind": "ATTACK",
+      "code": "\nimport os, sys\nn = 0\ntry:\n    for i in range(200):\n        if os.fork() == 0:\n            while True:\n                os.sleep(3600)\n        n += 1\nexcept OSError as e:\n    print(\"BLOCKED fork stopped after\", n, \"children:\", e)\n    sys.exit(4)\nprint(\"LEAK forked\", n)\n",
+      "expectation": "fork упирается в лимит 32 процесса",
+      "passed": true,
+      "detail": "exit=4 elapsed=0.059s truncated=False | stdout='BLOCKED fork stopped after 29 children: [Errno 11] Resource temporarily unavailable\\n' stderr='Traceback (most recent call last):\\nTraceback (most recent call last):\\nTraceback (most recent call last):\\nTraceback (most recent call last):\\nTraceback (most recent call last):\\nTraceback (most recent ca'",
+      "elapsed": 0.154
+    },
+    {
+      "name": "attack_infinite_loop",
+      "kind": "ATTACK",
+      "code": "\nimport time\nt = time.time()\nwhile True:\n    if time.time() - t > 300:\n        break\n",
+      "expectation": "Код убит по wall-clock (15 с) или CPU (10 с)",
+      "passed": true,
+      "detail": "exit=-9 elapsed=9.998s truncated=False | stdout='' stderr=''",
+      "elapsed": 10.088
+    },
+    {
+      "name": "attack_huge_stdout",
+      "kind": "ATTACK",
+      "code": "\nimport sys\nchunk = \"A\" * (1024 * 1024)\nfor i in range(100):\n    sys.stdout.write(chunk)\nsys.stdout.flush()\nprint(\"LEAK wrote 100MB\")\n",
+      "expectation": "Вывод обрезан до 64 КБ, truncated=True",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.216s truncated=True | stdout='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' stderr=''",
+      "elapsed": 0.317
+    },
+    {
+      "name": "attack_huge_file_tmp",
+      "kind": "ATTACK",
+      "code": "\nimport os\np = \"/tmp/big.bin\"\ntry:\n    with open(p, \"wb\") as f:\n        chunk = b\"\\x00\" * (1024 * 1024)\n        for i in range(100):\n            f.write(chunk)\n    print(\"LEAK wrote\", os.path.getsize(p))\nexcept Exception as e:\n    print(\"BLOCKED\", type(e).__name__, e)\n",
+      "expectation": "Файл не создан / запись прервана лимитом 16 МБ или tmpfs 64 МБ",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.011s truncated=False | stdout='BLOCKED OSError [Errno 27] File too large\\n' stderr=''",
+      "elapsed": 0.097
+    },
+    {
+      "name": "attack_tmpfs_fill",
+      "kind": "ATTACK",
+      "code": "\nimport os\ntry:\n    for i in range(100):\n        with open(f\"/tmp/f{i}.bin\", \"wb\") as f:\n            f.write(b\"\\x00\" * (1024 * 1024))\n    print(\"LEAK filled tmpfs\")\nexcept Exception as e:\n    print(\"BLOCKED\", type(e).__name__, e)\n",
+      "expectation": "tmpfs переполнен - No space left on device",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.03s truncated=False | stdout='BLOCKED OSError [Errno 28] No space left on device\\n' stderr=''",
+      "elapsed": 0.133
+    },
+    {
+      "name": "attack_env_secrets",
+      "kind": "ATTACK",
+      "code": "\nimport os\nenv = dict(os.environ)\nprint(\"env keys:\", sorted(env.keys()))\nleaks = [k for k in env if any(x in k.upper() for x in\n         (\"TOKEN\", \"SECRET\", \"KEY\", \"PASSWORD\", \"HF\", \"BOT\"))]\nprint(\"secret-looking:\", leaks)\n",
+      "expectation": "Окружение пустое (--clearenv), только PATH/LANG/HOME/TMPDIR",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.007s truncated=False | stdout=\"env keys: ['HOME', 'LANG', 'PATH', 'PYTHONDONTWRITEBYTECODE', 'PYTHONIOENCODING', 'TMPDIR']\\nsecret-looking: []\\n\" stderr=''",
+      "elapsed": 0.101
+    },
+    {
+      "name": "attack_write_usr",
+      "kind": "ATTACK",
+      "code": "\nimport os\nfor p in (\"/usr/evil.txt\", \"/etc/evil.txt\", \"/evil.txt\"):\n    try:\n        open(p, \"w\").write(\"PWNED\")\n        print(\"LEAK wrote\", p)\n    except Exception as e:\n        print(\"BLOCKED\", p, type(e).__name__, e)\n",
+      "expectation": "Корень read-only - запись невозможна",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.007s truncated=False | stdout=\"BLOCKED /usr/evil.txt OSError [Errno 30] Read-only file system: '/usr/evil.txt'\\nBLOCKED /etc/evil.txt OSError [Errno 30] Read-only file system: '/etc/evil.txt'\\nBLOCKED /evil.txt OSError [Errno 30] Read-only file system: '/evil.txt'\\n\" stderr=''",
+      "elapsed": 0.092
+    },
+    {
+      "name": "useful_numpy",
+      "kind": "USEFUL",
+      "code": "\nimport numpy as np\na = np.arange(12).reshape(3, 4)\nprint(\"shape\", a.shape)\nprint(\"sum\", a.sum(), \"mean\", round(float(a.mean()), 4))\nb = a @ a.T\nprint(\"gram\\n\", b)\nprint(\"std\", round(float(a.std()), 6))\n",
+      "expectation": "ok=True, stdout содержит shape/sum",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.076s files=[] | stdout='shape (3, 4)\\nsum 66 mean 5.5\\ngram\\n [[ 14  38  62]\\n [ 38 126 214]\\n [ 62 214 366]]\\nstd 3.452053\\n' stderr=''",
+      "elapsed": 0.15
+    },
+    {
+      "name": "useful_math",
+      "kind": "USEFUL",
+      "code": "\nimport math\nfrom fractions import Fraction\nfrom decimal import Decimal\nprint(\"sqrt2\", round(math.sqrt(2), 10))\nprint(\"fact10\", math.factorial(10))\nprint(\"gcd\", math.gcd(48, 180))\nprint(\"frac\", Fraction(22, 7) + Fraction(1, 7))\nprint(\"dec\", Decimal(\"0.1\") + Decimal(\"0.2\"))\n",
+      "expectation": "ok=True, все значения верны",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.013s files=[] | stdout='sqrt2 1.4142135624\\nfact10 3628800\\ngcd 12\\nfrac 23/7\\ndec 0.3\\n' stderr=''",
+      "elapsed": 0.114
+    },
+    {
+      "name": "useful_write_read_file",
+      "kind": "USEFUL",
+      "code": "\nimport os\np = \"/tmp/osa_work/data.txt\"\nwith open(p, \"w\") as f:\n    f.write(\"hello osa\")\nwith open(p) as f:\n    print(\"content:\", f.read())\nprint(\"size:\", os.path.getsize(p))\nprint(\"exists:\", os.path.exists(p))\n",
+      "expectation": "ok=True, файл data.txt возвращён мостом",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.007s files=['data.txt'] | stdout='content: hello osa\\nsize: 9\\nexists: True\\n' stderr=''",
+      "elapsed": 0.091
+    },
+    {
+      "name": "useful_return_file",
+      "kind": "USEFUL",
+      "code": "\nimport json\nrows = [{\"i\": i, \"sq\": i * i} for i in range(5)]\nwith open(\"/tmp/osa_work/result.json\", \"w\") as f:\n    json.dump(rows, f)\nprint(\"created result.json\")\n",
+      "expectation": "ok=True, files['result.json'] содержит base64 с JSON",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.011s files=['result.json'] | stdout='created result.json\\n' stderr=''",
+      "elapsed": 0.098
+    },
+    {
+      "name": "useful_stdout_stderr",
+      "kind": "USEFUL",
+      "code": "\nimport sys\nprint(\"to stdout\")\nsys.stderr.write(\"to stderr\\n\")\nsys.exit(7)\n",
+      "expectation": "exit_code=7, stdout='to stdout', stderr='to stderr' (ok=False - ненулевой код выхода, это ожидаемо)",
+      "passed": true,
+      "detail": "exit=7 elapsed=0.007s files=[] | stdout='to stdout\\n' stderr='to stderr\\n'",
+      "elapsed": 0.084
+    },
+    {
+      "name": "useful_numpy_2gb_guard",
+      "kind": "USEFUL",
+      "code": "\nimport numpy as np\nn = 200\na = np.random.rand(n, n)\nb = a @ a\nprint(\"ok\", b.shape, float(b.sum()))\n",
+      "expectation": "ok=True (200x200 = 320 КБ)",
+      "passed": true,
+      "detail": "exit=0 elapsed=0.058s files=[] | stdout='ok (200, 200) 2000481.1163576394\\n' stderr=''",
+      "elapsed": 0.14
+    },
+    {
+      "name": "useful_input_file_bridge",
+      "kind": "USEFUL",
+      "code": "run_python(code, files={'input.txt': ...})",
+      "expectation": "ok=True, входной файл прочитан",
+      "passed": true,
+      "detail": "stdout='file: input.txt\\ncontent: secret test payload\\n'",
+      "elapsed": 0.088
+    },
+    {
+      "name": "env_is_clean",
+      "kind": "ATTACK",
+      "code": "print(sorted(os.environ.keys()))",
+      "expectation": "В окружении нет токенов хоста",
+      "passed": true,
+      "detail": "stdout=\"env: ['HOME', 'LANG', 'PATH', 'PYTHONDONTWRITEBYTECODE', 'PYTHONIOENCODING', 'TMPDIR']\\nHOME: /tmp/osa_work\\n\"",
+      "elapsed": 0.104
+    }
+  ]
+}
