@@ -1,0 +1,49 @@
+# О17: 12 фиксированных затравок (6 ru, 6 en)
+# Формат: #<N> <lang> <category>, затем текст, пустая строка между затравками
+# Greedy + sampling (temp 0.8, top_p 0.95, seed 42), до 80 токенов
+
+#1 ru narration
+Осенью в маленьком приморском городке каждый вечер у причала гас свет. Старый рыбак по имени Тимур приходил туда с неработающей лодкой и сидел, пока не наступал рассвет.
+
+#2 ru encyclopedia
+Крапива обыкновенная - многолетнее травянистое растение семейства крапивные, широко распространённое в умеренных широтах. Известна своими жгучими волосками на стеблях и листьях.
+
+#3 ru school_explain
+Объясни, пожалуйста, простыми словами, что такое фотосинтез и почему он важен для жизни на Земле.
+
+#4 ru dialog
+Учитель: Дети, сегодня мы говорим о воде. Ученик: А что такое вода, учитель? Учитель: Это такой простой вопрос, но ответ удивительный.
+
+#5 ru list
+Перечисли основные виды транспорта, которыми пользуются в большом городе, и укажи для каждого одно преимущество.
+
+#6 ru code_comment
+# Функция вычисляет сумму цифр числа по модулю 9
+def digit_sum(n):
+    # Сумма цифр равна остатку от деления на 9
+    return n % 9
+# Добавь сюда docstring и обработку отрицательных чисел
+
+
+#7 en narration
+Every autumn the old lighthouse keeper walked the cliff path before dawn, carrying a lantern that had never once gone out, and the gulls scattered from the rocks as he passed.
+
+#8 en encyclopedia
+The Eurasian magpie is a species of corvid found across Europe and Asia. It is easily recognised by its black and white plumage and by its intelligence in tool use and memory.
+
+#9 en school_explain
+Explain in simple words what a prime number is and why it matters in mathematics.
+
+#10 en dialog
+Teacher: Today we are talking about the Moon. Student: But why does it look so big when it is close to the horizon? Teacher: That is a genuinely good question.
+
+#11 en list
+List the main differences between a virus and a bacterium, giving one example of each.
+
+#12 en code_comment
+# Reads a JSON config file and returns a plain dict
+def load_config(path):
+    with open(path) as f:
+        return json.load(f)
+# Add type hints, error handling and a docstring
+

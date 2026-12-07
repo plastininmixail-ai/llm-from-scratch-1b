@@ -1,0 +1,8 @@
+{
+  "model": "C:\\Users\\mixai\\Desktop\\llm-from-scratch\\train2\\tokenizer\\osa-tokenizer-32k.model",
+  "vocab_size": 32000,
+  "model_type": "unigram",
+  "byte_fallback": true,
+  "trained_on_bytes": 808400023,
+  "train_seconds": 19.8
+}

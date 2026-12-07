@@ -1,0 +1,443 @@
+===== greedy =====
+
+--- #1 ru narration ---
+PROMPT:
+Осенью в маленьком приморском городке каждый вечер у причала гас свет. Старый рыбак по имени Тимур приходил туда с неработающей лодкой и сидел, пока не наступал рассвет.
+GENERATION:
+
+
+В ролях 
+
+ Владимир Соловьев — Гас
+ Людмила Гурченко — Гас
+ Людмила Иванова — Гас
+ Владимир Соловьев — Гас
+ Владимир Соловьев — Гас
+ Владимир Соловьев — Гас
+ Владимир Соловьев — Гас
+ Владимир Соловьев — Гас
+ Владимир Соловьев — Гас
+ Владимир Солов
+[metrics] {"n_words": 40, "n_chars": 249, "distinct_1": 0.25, "distinct_2": 0.3076923076923077, "repeat_4gram_frac": 0.5675675675675675, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #2 ru encyclopedia ---
+PROMPT:
+Крапива обыкновенная - многолетнее травянистое растение семейства крапивные, широко распространённое в умеренных широтах. Известна своими жгучими волосками на стеблях и листьях.
+GENERATION:
+
+
+Распространение и экология 
+Встречается в Европе, Северной Африке, Северной Америке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке,
+[metrics] {"n_words": 48, "n_chars": 409, "distinct_1": 0.1875, "distinct_2": 0.2127659574468085, "repeat_4gram_frac": 0.7333333333333333, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #3 ru school_explain ---
+PROMPT:
+Объясни, пожалуйста, простыми словами, что такое фотосинтез и почему он важен для жизни на Земле.
+GENERATION:
+
+
+Впервые термин «простые слова» был введён в научный оборот в 1789 году немецким физиком Карлом Линнеем.
+
+Впервые термин «простые слова» был использован в книге «Основы физики» Карла Линнея, опубликованной в 1789 году.
+
+Впервые термин «простые слова» был использован в книге «Основы физики» Карла Линнея,
+[metrics] {"n_words": 44, "n_chars": 305, "distinct_1": 0.5227272727272727, "distinct_2": 0.627906976744186, "repeat_4gram_frac": 0.2682926829268293, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #4 ru dialog ---
+PROMPT:
+Учитель: Дети, сегодня мы говорим о воде. Ученик: А что такое вода, учитель? Учитель: Это такой простой вопрос, но ответ удивительный.
+GENERATION:
+
+
+Впервые в русском языке слово «учитель» было заимствовано из немецкого языка.
+
+В русском языке слово «учитель» впервые было заимствовано из немецкого языка.
+
+В русском языке слово «учитель» впервые было заимствовано из немецкого языка.
+
+В русском языке слово «учитель» впервые было заимствовано из немецкого языка.
+
+В русском языке слово «
+[metrics] {"n_words": 49, "n_chars": 341, "distinct_1": 0.2857142857142857, "distinct_2": 0.3125, "repeat_4gram_frac": 0.6304347826086957, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #5 ru list ---
+PROMPT:
+Перечисли основные виды транспорта, которыми пользуются в большом городе, и укажи для каждого одно преимущество.
+GENERATION:
+
+
+В городе есть несколько видов транспорта, которые могут быть использованы в качестве транспорта, а также в качестве транспорта, который может быть использован в качестве транспорта, а также в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть
+[metrics] {"n_words": 68, "n_chars": 503, "distinct_1": 0.25, "distinct_2": 0.29850746268656714, "repeat_4gram_frac": 0.6615384615384615, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #6 ru code_comment ---
+PROMPT:
+def digit_sum(n):
+    # Сумма цифр равна остатку от деления на 9
+    return n % 9
+GENERATION:
+
+    return n %
+
+    # Выполнение операции «Защита»
+    # Выполнение операции «Защита»
+    # Выполнение операции «Защита»
+    # Выполнение операции «Защита»
+    # Выполнение операции «Защита»
+ 
+[metrics] {"n_words": 23, "n_chars": 193, "distinct_1": 0.30434782608695654, "distinct_2": 0.3181818181818182, "repeat_4gram_frac": 0.65, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #7 en narration ---
+PROMPT:
+Every autumn the old lighthouse keeper walked the cliff path before dawn, carrying a lantern that had never once gone out, and the gulls scattered from the rocks as he passed.
+GENERATION:
+
+They were all gone, and the gulls were gone.
+They were all gone, and the gulls were gone.
+They were all gone, and the gulls were gone.
+They were all gone, and the gulls were gone.
+They were all gone, and the gull
+[metrics] {"n_words": 43, "n_chars": 213, "distinct_1": 0.20930232558139536, "distinct_2": 0.23809523809523808, "repeat_4gram_frac": 0.75, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #8 en encyclopedia ---
+PROMPT:
+The Eurasian magpie is a species of corvid found across Europe and Asia. It is easily recognised by its black and white plumage and by its intelligence in tool use and memory.
+GENERATION:
+It is a member of the family Ceratidae.
+The Eurasian magpie is a small, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium
+[metrics] {"n_words": 26, "n_chars": 232, "distinct_1": 0.5384615384615384, "distinct_2": 0.6, "repeat_4gram_frac": 0.30434782608695654, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #9 en school_explain ---
+PROMPT:
+Explain in simple words what a prime number is and why it matters in mathematics.
+GENERATION:
+
+- Explain the importance of numbers in mathematics.
+- Explain the importance of numbers in mathematics.
+- Explain the importance of numbers in mathematics.
+- Explain the importance of numbers in mathematics.
+- Explain the importance of numbers in mathematics.
+- Explain the importance of numbers in mathematics.
+- Explain the importance of numbers in mathematics.
+- Expl
+[metrics] {"n_words": 58, "n_chars": 371, "distinct_1": 0.15517241379310345, "distinct_2": 0.15789473684210525, "repeat_4gram_frac": 0.8363636363636363, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #10 en dialog ---
+PROMPT:
+Teacher: Today we are talking about the Moon. Student: But why does it look so big when it is close to the horizon? Teacher: That is a genuinely good question.
+GENERATION:
+
+Teacher: I think it is a good question. Teacher: I think it is a good question.
+Teacher: I think it is a good question. Teacher: I think it is a good question.
+Teacher: I think it is a good question. Teacher: I think it is a good question.
+Teacher:
+[metrics] {"n_words": 49, "n_chars": 249, "distinct_1": 0.16326530612244897, "distinct_2": 0.16666666666666666, "repeat_4gram_frac": 0.8260869565217391, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #11 en list ---
+PROMPT:
+List the main differences between a virus and a bacterium, giving one example of each.
+GENERATION:
+
+A bacterium is a group of organisms that are made up of a number of different types of cells. A bacterium is a group of cells that are made up of a number of different types of cells. A bacterium is a group of cells that are made up of a number of different types of cells. A bacterium is a group of cells that are made up of a number of
+[metrics] {"n_words": 72, "n_chars": 338, "distinct_1": 0.2222222222222222, "distinct_2": 0.29577464788732394, "repeat_4gram_frac": 0.6666666666666666, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #12 en code_comment ---
+PROMPT:
+def load_config(path):
+    with open(path) as f:
+        return json.load(f)
+GENERATION:
+
+        return json.load(f)
+        return json.load(f)
+        return json.load(f)
+        return json.load(f)
+        return json.load(f)
+[metrics] {"n_words": 10, "n_chars": 140, "distinct_1": 0.2, "distinct_2": 0.2222222222222222, "repeat_4gram_frac": 0.7142857142857143, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+===== sampling (temp 0.8, top_p 0.95, seed 42) =====
+
+--- #1 ru narration ---
+PROMPT:
+Осенью в маленьком приморском городке каждый вечер у причала гас свет. Старый рыбак по имени Тимур приходил туда с неработающей лодкой и сидел, пока не наступал рассвет.
+GENERATION:
+По дороге, за которой он был запряжён, у оленей было две лодки. В одной, в которой на сукке не было ни одного голого, он вылетал. Там он поехал на лодку, на которой сидела мать, а в её сарае у оленей был нарезан рот.
+
+У нас же у матери
+[metrics] {"n_words": 48, "n_chars": 235, "distinct_1": 0.75, "distinct_2": 0.9787234042553191, "repeat_4gram_frac": 0.0, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #2 ru encyclopedia ---
+PROMPT:
+Крапива обыкновенная - многолетнее травянистое растение семейства крапивные, широко распространённое в умеренных широтах. Известна своими жгучими волосками на стеблях и листьях.
+GENERATION:
+
+
+Биологическое описание 
+
+Деревья высотой около 5—7 м, на коротких (до 3 м) в поперечных лопастях высотой 1—1,5 м. Листья очерёдные, в основании суженные к основанию. Листовые пластинки тупые, без зазубренного края.
+
+Соцветия очерёдные
+[metrics] {"n_words": 33, "n_chars": 236, "distinct_1": 0.9393939393939394, "distinct_2": 1.0, "repeat_4gram_frac": 0.0, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #3 ru school_explain ---
+PROMPT:
+Объясни, пожалуйста, простыми словами, что такое фотосинтез и почему он важен для жизни на Земле.
+GENERATION:
+
+
+Предполагается, что фотосинтез является реакцией, на которую влияют процессы, происходящие в живых организмах при участии клетки, и, тем самым, происходит развитие биохимических и биохимических процессов, которые возникают в организмах при непосредственном участии человека. В действительности фотосинтез происходит в клетках, в которых происходит процесс фотосинтез. Это может быть
+[metrics] {"n_words": 47, "n_chars": 384, "distinct_1": 0.7872340425531915, "distinct_2": 0.9782608695652174, "repeat_4gram_frac": 0.0, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #4 ru dialog ---
+PROMPT:
+Учитель: Дети, сегодня мы говорим о воде. Ученик: А что такое вода, учитель? Учитель: Это такой простой вопрос, но ответ удивительный.
+GENERATION:
+Дети: А что такое вода, учитель? Учитель: Как можно справляться с болезнью, учителем? Учитель: На что лучше быть? Учитель: В чём же это заманчивое слово? Учитель: На что лучше быть?
+
+Помимо этого у студентов есть свои собственные знания и знания.
+
+Обучение 
+Учителями преподаются два
+[metrics] {"n_words": 44, "n_chars": 283, "distinct_1": 0.8181818181818182, "distinct_2": 0.9069767441860465, "repeat_4gram_frac": 0.04878048780487805, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #5 ru list ---
+PROMPT:
+Перечисли основные виды транспорта, которыми пользуются в большом городе, и укажи для каждого одно преимущество.
+GENERATION:
+По этой причине можно строить и перечислить и другие виды транспорта. Перечислительные средства, как правило, более удобны и удобны, чем у метро, где есть и нет необходимости. Перечислительные средства, как правило, более удобны, чем у метро, где есть и неплохо.
+
+В городе есть и другие виды транспорта, которые не предназначены для размещения в них
+[metrics] {"n_words": 54, "n_chars": 349, "distinct_1": 0.6481481481481481, "distinct_2": 0.7547169811320755, "repeat_4gram_frac": 0.11764705882352941, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #6 ru code_comment ---
+PROMPT:
+def digit_sum(n):
+    # Сумма цифр равна остатку от деления на 9
+    return n % 9
+GENERATION:
+
+    return n % 9
+    if n — это число, то это число.
+
+    else
+
+    else
+
+    if n — это число, то это число.
+
+    if n — это число, то это число.
+
+    if n — это число, то это число.
+
+[metrics] {"n_words": 38, "n_chars": 185, "distinct_1": 0.2894736842105263, "distinct_2": 0.40540540540540543, "repeat_4gram_frac": 0.5142857142857142, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #7 en narration ---
+PROMPT:
+Every autumn the old lighthouse keeper walked the cliff path before dawn, carrying a lantern that had never once gone out, and the gulls scattered from the rocks as he passed.
+GENERATION:
+They were very well-known for their gusts and sounds, which they heard from the sky.
+From the same place I found out that the gulls were not only the torch-powder-making, they were the spinning-powder-making, who had been hunted by the torch-powder-m
+[metrics] {"n_words": 41, "n_chars": 250, "distinct_1": 0.8048780487804879, "distinct_2": 1.0, "repeat_4gram_frac": 0.0, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #8 en encyclopedia ---
+PROMPT:
+The Eurasian magpie is a species of corvid found across Europe and Asia. It is easily recognised by its black and white plumage and by its intelligence in tool use and memory.
+GENERATION:
+Its range includes eastern Europe, eastern Asia, central Asia and Australia. Around the world, it is found from the Indian subcontinent to southern Europe and the southern parts of Asia. It is the largest species of the African crab family, though it is smaller in size. It can reach up to 40cm in length and weighs up to 100kg. It can reach an
+[metrics] {"n_words": 63, "n_chars": 344, "distinct_1": 0.6825396825396826, "distinct_2": 0.9354838709677419, "repeat_4gram_frac": 0.0, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #9 en school_explain ---
+PROMPT:
+Explain in simple words what a prime number is and why it matters in mathematics.
+GENERATION:
+
+A prime number is a number that is equal to 1 when it comes to a number.
+The prime numbers are the same as prime numbers but are not equal.
+The prime numbers are the same as prime numbers but are not equal.
+A prime number is a number that is positive.
+A prime number is a number that is positive.
+The prime numbers are the same as prime
+[metrics] {"n_words": 69, "n_chars": 337, "distinct_1": 0.3333333333333333, "distinct_2": 0.4852941176470588, "repeat_4gram_frac": 0.3939393939393939, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #10 en dialog ---
+PROMPT:
+Teacher: Today we are talking about the Moon. Student: But why does it look so big when it is close to the horizon? Teacher: That is a genuinely good question.
+GENERATION:
+Student: And how does it look like when it is full of liquid water? Teacher: And if it is, what will it look like? Teacher: And what will it look like? Teacher: And what will it look like when it is full of liquid water? Teacher: And what will it look like when it is full of liquid water?
+
+[metrics] {"n_words": 59, "n_chars": 290, "distinct_1": 0.3220338983050847, "distinct_2": 0.41379310344827586, "repeat_4gram_frac": 0.5, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #11 en list ---
+PROMPT:
+List the main differences between a virus and a bacterium, giving one example of each.
+GENERATION:
+
+A bacteria is a group of bacteria that can be identified by a genomic DNA sequence. The DNA sequence, called the bacterial DNA, contains many different types of proteins, called "molecules," that are found in the human body. Most of the bacterial DNA in the body has an outer covering, called the "microbial layer," and it is attached to a
+[metrics] {"n_words": 60, "n_chars": 340, "distinct_1": 0.7166666666666667, "distinct_2": 0.9491525423728814, "repeat_4gram_frac": 0.0, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #12 en code_comment ---
+PROMPT:
+def load_config(path):
+    with open(path) as f:
+        return json.load(f)
+GENERATION:
+
+        return json.load(json.load(f)
+
+        if (path >= 0)
+            json.load(path)
+            json.load(path)
+
+
+[metrics] {"n_words": 8, "n_chars": 120, "distinct_1": 0.875, "distinct_2": 1.0, "repeat_4gram_frac": 0.0, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+===== greedy + repeat_penalty 1.1 =====
+
+--- #1 ru narration ---
+PROMPT:
+Осенью в маленьком приморском городке каждый вечер у причала гас свет. Старый рыбак по имени Тимур приходил туда с неработающей лодкой и сидел, пока не наступал рассвет.
+GENERATION:
+
+
+В ролях 
+
+ Владимир Соловьев — Гас
+ Людмила Гурченко — Гас
+ Людмила Иванова — Гас
+ Владимир Соколов — Гас
+ Владимир Соколов — Гас
+ Владимир Соколов — Гас
+ Владимир Соколов — Гас
+ Владимир Соколов — Гас
+ Владимир Соколов — Гас
+ Владимир Соколов — Гас
+ Владимир Со
+[metrics] {"n_words": 44, "n_chars": 264, "distinct_1": 0.25, "distinct_2": 0.32558139534883723, "repeat_4gram_frac": 0.5853658536585366, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #2 ru encyclopedia ---
+PROMPT:
+Крапива обыкновенная - многолетнее травянистое растение семейства крапивные, широко распространённое в умеренных широтах. Известна своими жгучими волосками на стеблях и листьях.
+GENERATION:
+
+
+Распространение и экология 
+Встречается в Европе, Северной Африке, на Кавказе, в Сибири, на Дальнем Востоке.
+
+Произрастает в лесах, на лугах, по полям, в садах, на лугах, в горах, на лугах, в горах, на лугах, в горах, на лугах, в горах,
+[metrics] {"n_words": 40, "n_chars": 238, "distinct_1": 0.5, "distinct_2": 0.6923076923076923, "repeat_4gram_frac": 0.24324324324324326, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #3 ru school_explain ---
+PROMPT:
+Объясни, пожалуйста, простыми словами, что такое фотосинтез и почему он важен для жизни на Земле.
+GENERATION:
+
+
+Впервые термин «простые слова» был введён в научный оборот в 1789 году немецким физиком Карлом Линнеем. В 1792 году он был впервые использован в книге «Основы физики» Карла Линнея.
+
+В 1801 году немецкий учёный Карл Линней опубликовал статью «Общие понятия о фотосинтезе», в которой он предложил термин «простые слова».
+
+
+[metrics] {"n_words": 49, "n_chars": 322, "distinct_1": 0.7959183673469388, "distinct_2": 0.9791666666666666, "repeat_4gram_frac": 0.0, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #4 ru dialog ---
+PROMPT:
+Учитель: Дети, сегодня мы говорим о воде. Ученик: А что такое вода, учитель? Учитель: Это такой простой вопрос, но ответ удивительный.
+GENERATION:
+
+
+Впервые в русском языке слово «учитель» было заимствовано из немецкого языка. В русском языке слово «учитель» впервые было заимствовано из немецкого языка.
+
+В русском языке слово «учитель» впервые было заимствовано из немецкого языка.
+
+В русском языке слово «учитель» впервые было заимствовано из немецкого языка.
+
+В русском языке слово «учитель
+[metrics] {"n_words": 49, "n_chars": 347, "distinct_1": 0.2857142857142857, "distinct_2": 0.3125, "repeat_4gram_frac": 0.6304347826086957, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #5 ru list ---
+PROMPT:
+Перечисли основные виды транспорта, которыми пользуются в большом городе, и укажи для каждого одно преимущество.
+GENERATION:
+
+
+В городе есть несколько видов транспорта, которые могут быть использованы в качестве транспорта, а также в качестве транспорта, который может быть использован в качестве транспорта, а также в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть
+[metrics] {"n_words": 68, "n_chars": 503, "distinct_1": 0.25, "distinct_2": 0.29850746268656714, "repeat_4gram_frac": 0.6615384615384615, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #6 ru code_comment ---
+PROMPT:
+def digit_sum(n):
+    # Сумма цифр равна остатку от деления на 9
+    return n % 9
+GENERATION:
+
+    return n % 9
+    return n % 9
+    return n % 9
+    return n % 9
+    return n % 9
+    return n % 9
+    return n % 9
+    return n % 9
+    return n % 9
+    return n % 9
+[metrics] {"n_words": 40, "n_chars": 170, "distinct_1": 0.1, "distinct_2": 0.10256410256410256, "repeat_4gram_frac": 0.8918918918918919, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #7 en narration ---
+PROMPT:
+Every autumn the old lighthouse keeper walked the cliff path before dawn, carrying a lantern that had never once gone out, and the gulls scattered from the rocks as he passed.
+GENERATION:
+
+They were all gone, and the lanterns were gone. The old lighthouse keeper was a man of great courage, and he had been in good company with his friends for many years. He had seen the lighthouse, and he knew that it would be safe to go out on the day when the lighthouse was going down.
+They were all
+[metrics] {"n_words": 60, "n_chars": 300, "distinct_1": 0.7833333333333333, "distinct_2": 0.9491525423728814, "repeat_4gram_frac": 0.0, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #8 en encyclopedia ---
+PROMPT:
+The Eurasian magpie is a species of corvid found across Europe and Asia. It is easily recognised by its black and white plumage and by its intelligence in tool use and memory.
+GENERATION:
+It is a member of the family Ceratidae.
+The Eurasian magpie is a small, medium-sized, grey-brown, black-and-white, with a dark brown head and white legs. The eyes are blackish-grey, while the tails are black. The eyes are blackish-grey, with a black
+[metrics] {"n_words": 41, "n_chars": 249, "distinct_1": 0.7073170731707317, "distinct_2": 0.875, "repeat_4gram_frac": 0.02631578947368421, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #9 en school_explain ---
+PROMPT:
+Explain in simple words what a prime number is and why it matters in mathematics.
+GENERATION:
+
+- Explain the importance of numbers in mathematics.
+- Explain how to use a number in math.
+- Explain how to use a number in mathematics.
+- Explain how to use a number in mathematics.
+- Explain how to use a number in mathematics.
+- Explain how to use a number in mathematics.
+- Explain how to use a number
+[metrics] {"n_words": 60, "n_chars": 305, "distinct_1": 0.23333333333333334, "distinct_2": 0.2711864406779661, "repeat_4gram_frac": 0.6666666666666666, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #10 en dialog ---
+PROMPT:
+Teacher: Today we are talking about the Moon. Student: But why does it look so big when it is close to the horizon? Teacher: That is a genuinely good question.
+GENERATION:
+
+Teacher: I think it is a good question. Teacher: What is the moon?
+Teacher: It looks like a giant ball of gas, but it has a very small diameter and is not really a giant ball. So what is the moon?
+Teacher: The moon is in the middle of the solar system. And that is the same as the
+[metrics] {"n_words": 59, "n_chars": 281, "distinct_1": 0.6610169491525424, "distinct_2": 0.9137931034482759, "repeat_4gram_frac": 0.017857142857142856, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #11 en list ---
+PROMPT:
+List the main differences between a virus and a bacterium, giving one example of each.
+GENERATION:
+
+A bacterium is a group of organisms that are made up of many different types of cells. A bacteria is a group of cells that are made up of many different kinds of cells. A bacterium is a group of cells that are made up of many different kinds of cells. A bacterium is a group of cells that are made up of many different kinds of cells.
+A bacterium
+[metrics] {"n_words": 70, "n_chars": 347, "distinct_1": 0.2571428571428571, "distinct_2": 0.3333333333333333, "repeat_4gram_frac": 0.5671641791044776, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}
+
+--- #12 en code_comment ---
+PROMPT:
+def load_config(path):
+    with open(path) as f:
+        return json.load(f)
+GENERATION:
+
+        return json.load(f)
+        return json.load(path)
+
+def load_config(self, config, config, config, config, config, config, config, config, config, config, config, config, config, config, config, config, config, config
+[metrics] {"n_words": 24, "n_chars": 227, "distinct_1": 0.2916666666666667, "distinct_2": 0.34782608695652173, "repeat_4gram_frac": 0.6190476190476191, "empty": false, "hit_eos": false, "early_eos": false, "n_tokens": 80}

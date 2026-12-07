@@ -1,0 +1,3231 @@
+{
+ "name": "77920",
+ "model": "train2\\eval_77920\\model-f16.gguf",
+ "gguf_used": "train2\\eval_77920\\model-f16.gguf",
+ "backend": "llama.cpp (прямой API llama.dll, ctypes); тот же бэкенд для всех прогонов",
+ "timestamp": "2026-12-06 17:15:53",
+ "elapsed_sec": 286.1809117794037,
+ "protocol": {
+  "ppl": "llama-perplexity: n_ctx=512, BOS-замена, оценка 2-й половины окна, отрезки из heldout_segments.json",
+  "n_ctx": 512,
+  "n_segments_per_bucket": 128,
+  "generations": "12 затравок x 3 режима, 80 токенов",
+  "sampling": "temp 0.8, top_p 0.95, top_k 40, min_p 0.05, seed 42",
+  "repeat_penalty": 1.1,
+  "facts": "счёт по наибольшей сумме logprob продолжения (канон выбран калибровкой на Qwen2.5-1.5B)",
+  "random_baseline": 0.25
+ },
+ "ppl": {
+  "ru": {
+   "ppl": 7.753010751779613,
+   "loss": 2.0480812520254403,
+   "n_tokens_scored": 32768,
+   "n_segments": 128,
+   "top1": 0.612884521484375
+  },
+  "en": {
+   "ppl": 4.468204562016681,
+   "loss": 1.4969866639585234,
+   "n_tokens_scored": 32768,
+   "n_segments": 128,
+   "top1": 0.69158935546875
+  },
+  "edu": {
+   "ppl": 20.851137551186113,
+   "loss": 3.037408505566418,
+   "n_tokens_scored": 32768,
+   "n_segments": 128,
+   "top1": 0.416748046875
+  }
+ },
+ "generations": {
+  "greedy": {
+   "rows": [
+    {
+     "prompt_id": 1,
+     "lang": "ru",
+     "category": "narration",
+     "prompt": "Осенью в маленьком приморском городке каждый вечер у причала гас свет. Старый рыбак по имени Тимур приходил туда с неработающей лодкой и сидел, пока не наступал рассвет.",
+     "generation": "\n\nВ ролях \n\n Владимир Соловьев — Гас\n Людмила Гурченко — Гас\n Людмила Иванова — Гас\n Владимир Соловьев — Гас\n Владимир Соловьев — Гас\n Владимир Соловьев — Гас\n Владимир Соловьев — Гас\n Владимир Соловьев — Гас\n Владимир Соловьев — Гас\n Владимир Солов",
+     "metrics": {
+      "n_words": 40,
+      "n_chars": 249,
+      "distinct_1": 0.25,
+      "distinct_2": 0.3076923076923077,
+      "repeat_4gram_frac": 0.5675675675675675,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 2,
+     "lang": "ru",
+     "category": "encyclopedia",
+     "prompt": "Крапива обыкновенная - многолетнее травянистое растение семейства крапивные, широко распространённое в умеренных широтах. Известна своими жгучими волосками на стеблях и листьях.",
+     "generation": "\n\nРаспространение и экология \nВстречается в Европе, Северной Африке, Северной Америке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке, Северной Африке,",
+     "metrics": {
+      "n_words": 48,
+      "n_chars": 409,
+      "distinct_1": 0.1875,
+      "distinct_2": 0.2127659574468085,
+      "repeat_4gram_frac": 0.7333333333333333,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 3,
+     "lang": "ru",
+     "category": "school_explain",
+     "prompt": "Объясни, пожалуйста, простыми словами, что такое фотосинтез и почему он важен для жизни на Земле.",
+     "generation": "\n\nВпервые термин «простые слова» был введён в научный оборот в 1789 году немецким физиком Карлом Линнеем.\n\nВпервые термин «простые слова» был использован в книге «Основы физики» Карла Линнея, опубликованной в 1789 году.\n\nВпервые термин «простые слова» был использован в книге «Основы физики» Карла Линнея,",
+     "metrics": {
+      "n_words": 44,
+      "n_chars": 305,
+      "distinct_1": 0.5227272727272727,
+      "distinct_2": 0.627906976744186,
+      "repeat_4gram_frac": 0.2682926829268293,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 4,
+     "lang": "ru",
+     "category": "dialog",
+     "prompt": "Учитель: Дети, сегодня мы говорим о воде. Ученик: А что такое вода, учитель? Учитель: Это такой простой вопрос, но ответ удивительный.",
+     "generation": "\n\nВпервые в русском языке слово «учитель» было заимствовано из немецкого языка.\n\nВ русском языке слово «учитель» впервые было заимствовано из немецкого языка.\n\nВ русском языке слово «учитель» впервые было заимствовано из немецкого языка.\n\nВ русском языке слово «учитель» впервые было заимствовано из немецкого языка.\n\nВ русском языке слово «",
+     "metrics": {
+      "n_words": 49,
+      "n_chars": 341,
+      "distinct_1": 0.2857142857142857,
+      "distinct_2": 0.3125,
+      "repeat_4gram_frac": 0.6304347826086957,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 5,
+     "lang": "ru",
+     "category": "list",
+     "prompt": "Перечисли основные виды транспорта, которыми пользуются в большом городе, и укажи для каждого одно преимущество.",
+     "generation": "\n\nВ городе есть несколько видов транспорта, которые могут быть использованы в качестве транспорта, а также в качестве транспорта, который может быть использован в качестве транспорта, а также в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть",
+     "metrics": {
+      "n_words": 68,
+      "n_chars": 503,
+      "distinct_1": 0.25,
+      "distinct_2": 0.29850746268656714,
+      "repeat_4gram_frac": 0.6615384615384615,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 6,
+     "lang": "ru",
+     "category": "code_comment",
+     "prompt": "def digit_sum(n):\n    # Сумма цифр равна остатку от деления на 9\n    return n % 9",
+     "generation": "\n    return n %\n\n    # Выполнение операции «Защита»\n    # Выполнение операции «Защита»\n    # Выполнение операции «Защита»\n    # Выполнение операции «Защита»\n    # Выполнение операции «Защита»\n ",
+     "metrics": {
+      "n_words": 23,
+      "n_chars": 193,
+      "distinct_1": 0.30434782608695654,
+      "distinct_2": 0.3181818181818182,
+      "repeat_4gram_frac": 0.65,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 7,
+     "lang": "en",
+     "category": "narration",
+     "prompt": "Every autumn the old lighthouse keeper walked the cliff path before dawn, carrying a lantern that had never once gone out, and the gulls scattered from the rocks as he passed.",
+     "generation": "\nThey were all gone, and the gulls were gone.\nThey were all gone, and the gulls were gone.\nThey were all gone, and the gulls were gone.\nThey were all gone, and the gulls were gone.\nThey were all gone, and the gull",
+     "metrics": {
+      "n_words": 43,
+      "n_chars": 213,
+      "distinct_1": 0.20930232558139536,
+      "distinct_2": 0.23809523809523808,
+      "repeat_4gram_frac": 0.75,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 8,
+     "lang": "en",
+     "category": "encyclopedia",
+     "prompt": "The Eurasian magpie is a species of corvid found across Europe and Asia. It is easily recognised by its black and white plumage and by its intelligence in tool use and memory.",
+     "generation": "It is a member of the family Ceratidae.\nThe Eurasian magpie is a small, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium-sized, medium",
+     "metrics": {
+      "n_words": 26,
+      "n_chars": 232,
+      "distinct_1": 0.5384615384615384,
+      "distinct_2": 0.6,
+      "repeat_4gram_frac": 0.30434782608695654,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 9,
+     "lang": "en",
+     "category": "school_explain",
+     "prompt": "Explain in simple words what a prime number is and why it matters in mathematics.",
+     "generation": "\n- Explain the importance of numbers in mathematics.\n- Explain the importance of numbers in mathematics.\n- Explain the importance of numbers in mathematics.\n- Explain the importance of numbers in mathematics.\n- Explain the importance of numbers in mathematics.\n- Explain the importance of numbers in mathematics.\n- Explain the importance of numbers in mathematics.\n- Expl",
+     "metrics": {
+      "n_words": 58,
+      "n_chars": 371,
+      "distinct_1": 0.15517241379310345,
+      "distinct_2": 0.15789473684210525,
+      "repeat_4gram_frac": 0.8363636363636363,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 10,
+     "lang": "en",
+     "category": "dialog",
+     "prompt": "Teacher: Today we are talking about the Moon. Student: But why does it look so big when it is close to the horizon? Teacher: That is a genuinely good question.",
+     "generation": "\nTeacher: I think it is a good question. Teacher: I think it is a good question.\nTeacher: I think it is a good question. Teacher: I think it is a good question.\nTeacher: I think it is a good question. Teacher: I think it is a good question.\nTeacher:",
+     "metrics": {
+      "n_words": 49,
+      "n_chars": 249,
+      "distinct_1": 0.16326530612244897,
+      "distinct_2": 0.16666666666666666,
+      "repeat_4gram_frac": 0.8260869565217391,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 11,
+     "lang": "en",
+     "category": "list",
+     "prompt": "List the main differences between a virus and a bacterium, giving one example of each.",
+     "generation": "\nA bacterium is a group of organisms that are made up of a number of different types of cells. A bacterium is a group of cells that are made up of a number of different types of cells. A bacterium is a group of cells that are made up of a number of different types of cells. A bacterium is a group of cells that are made up of a number of",
+     "metrics": {
+      "n_words": 72,
+      "n_chars": 338,
+      "distinct_1": 0.2222222222222222,
+      "distinct_2": 0.29577464788732394,
+      "repeat_4gram_frac": 0.6666666666666666,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 12,
+     "lang": "en",
+     "category": "code_comment",
+     "prompt": "def load_config(path):\n    with open(path) as f:\n        return json.load(f)",
+     "generation": "\n        return json.load(f)\n        return json.load(f)\n        return json.load(f)\n        return json.load(f)\n        return json.load(f)",
+     "metrics": {
+      "n_words": 10,
+      "n_chars": 140,
+      "distinct_1": 0.2,
+      "distinct_2": 0.2222222222222222,
+      "repeat_4gram_frac": 0.7142857142857143,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    }
+   ],
+   "aggregate": {
+    "distinct_1": 0.27405943255910203,
+    "distinct_2": 0.31318400287210363,
+    "repeat_4gram_frac": 0.6340764689916334,
+    "empty": 0.0,
+    "hit_eos": 0.0,
+    "early_eos": 0.0,
+    "n_words": 44.166666666666664,
+    "n_empty": 0,
+    "n_early_eos": 0,
+    "n_hit_eos": 0
+   }
+  },
+  "sampling": {
+   "rows": [
+    {
+     "prompt_id": 1,
+     "lang": "ru",
+     "category": "narration",
+     "prompt": "Осенью в маленьком приморском городке каждый вечер у причала гас свет. Старый рыбак по имени Тимур приходил туда с неработающей лодкой и сидел, пока не наступал рассвет.",
+     "generation": "По дороге, за которой он был запряжён, у оленей было две лодки. В одной, в которой на сукке не было ни одного голого, он вылетал. Там он поехал на лодку, на которой сидела мать, а в её сарае у оленей был нарезан рот.\n\nУ нас же у матери",
+     "metrics": {
+      "n_words": 48,
+      "n_chars": 235,
+      "distinct_1": 0.75,
+      "distinct_2": 0.9787234042553191,
+      "repeat_4gram_frac": 0.0,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 2,
+     "lang": "ru",
+     "category": "encyclopedia",
+     "prompt": "Крапива обыкновенная - многолетнее травянистое растение семейства крапивные, широко распространённое в умеренных широтах. Известна своими жгучими волосками на стеблях и листьях.",
+     "generation": "\n\nБиологическое описание \n\nДеревья высотой около 5—7 м, на коротких (до 3 м) в поперечных лопастях высотой 1—1,5 м. Листья очерёдные, в основании суженные к основанию. Листовые пластинки тупые, без зазубренного края.\n\nСоцветия очерёдные",
+     "metrics": {
+      "n_words": 33,
+      "n_chars": 236,
+      "distinct_1": 0.9393939393939394,
+      "distinct_2": 1.0,
+      "repeat_4gram_frac": 0.0,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 3,
+     "lang": "ru",
+     "category": "school_explain",
+     "prompt": "Объясни, пожалуйста, простыми словами, что такое фотосинтез и почему он важен для жизни на Земле.",
+     "generation": "\n\nПредполагается, что фотосинтез является реакцией, на которую влияют процессы, происходящие в живых организмах при участии клетки, и, тем самым, происходит развитие биохимических и биохимических процессов, которые возникают в организмах при непосредственном участии человека. В действительности фотосинтез происходит в клетках, в которых происходит процесс фотосинтез. Это может быть",
+     "metrics": {
+      "n_words": 47,
+      "n_chars": 384,
+      "distinct_1": 0.7872340425531915,
+      "distinct_2": 0.9782608695652174,
+      "repeat_4gram_frac": 0.0,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 4,
+     "lang": "ru",
+     "category": "dialog",
+     "prompt": "Учитель: Дети, сегодня мы говорим о воде. Ученик: А что такое вода, учитель? Учитель: Это такой простой вопрос, но ответ удивительный.",
+     "generation": "Дети: А что такое вода, учитель? Учитель: Как можно справляться с болезнью, учителем? Учитель: На что лучше быть? Учитель: В чём же это заманчивое слово? Учитель: На что лучше быть?\n\nПомимо этого у студентов есть свои собственные знания и знания.\n\nОбучение \nУчителями преподаются два",
+     "metrics": {
+      "n_words": 44,
+      "n_chars": 283,
+      "distinct_1": 0.8181818181818182,
+      "distinct_2": 0.9069767441860465,
+      "repeat_4gram_frac": 0.04878048780487805,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 5,
+     "lang": "ru",
+     "category": "list",
+     "prompt": "Перечисли основные виды транспорта, которыми пользуются в большом городе, и укажи для каждого одно преимущество.",
+     "generation": "По этой причине можно строить и перечислить и другие виды транспорта. Перечислительные средства, как правило, более удобны и удобны, чем у метро, где есть и нет необходимости. Перечислительные средства, как правило, более удобны, чем у метро, где есть и неплохо.\n\nВ городе есть и другие виды транспорта, которые не предназначены для размещения в них",
+     "metrics": {
+      "n_words": 54,
+      "n_chars": 349,
+      "distinct_1": 0.6481481481481481,
+      "distinct_2": 0.7547169811320755,
+      "repeat_4gram_frac": 0.11764705882352941,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 6,
+     "lang": "ru",
+     "category": "code_comment",
+     "prompt": "def digit_sum(n):\n    # Сумма цифр равна остатку от деления на 9\n    return n % 9",
+     "generation": "\n    return n % 9\n    if n — это число, то это число.\n\n    else\n\n    else\n\n    if n — это число, то это число.\n\n    if n — это число, то это число.\n\n    if n — это число, то это число.\n",
+     "metrics": {
+      "n_words": 38,
+      "n_chars": 185,
+      "distinct_1": 0.2894736842105263,
+      "distinct_2": 0.40540540540540543,
+      "repeat_4gram_frac": 0.5142857142857142,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 7,
+     "lang": "en",
+     "category": "narration",
+     "prompt": "Every autumn the old lighthouse keeper walked the cliff path before dawn, carrying a lantern that had never once gone out, and the gulls scattered from the rocks as he passed.",
+     "generation": "They were very well-known for their gusts and sounds, which they heard from the sky.\nFrom the same place I found out that the gulls were not only the torch-powder-making, they were the spinning-powder-making, who had been hunted by the torch-powder-m",
+     "metrics": {
+      "n_words": 41,
+      "n_chars": 250,
+      "distinct_1": 0.8048780487804879,
+      "distinct_2": 1.0,
+      "repeat_4gram_frac": 0.0,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 8,
+     "lang": "en",
+     "category": "encyclopedia",
+     "prompt": "The Eurasian magpie is a species of corvid found across Europe and Asia. It is easily recognised by its black and white plumage and by its intelligence in tool use and memory.",
+     "generation": "Its range includes eastern Europe, eastern Asia, central Asia and Australia. Around the world, it is found from the Indian subcontinent to southern Europe and the southern parts of Asia. It is the largest species of the African crab family, though it is smaller in size. It can reach up to 40cm in length and weighs up to 100kg. It can reach an",
+     "metrics": {
+      "n_words": 63,
+      "n_chars": 344,
+      "distinct_1": 0.6825396825396826,
+      "distinct_2": 0.9354838709677419,
+      "repeat_4gram_frac": 0.0,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 9,
+     "lang": "en",
+     "category": "school_explain",
+     "prompt": "Explain in simple words what a prime number is and why it matters in mathematics.",
+     "generation": "\nA prime number is a number that is equal to 1 when it comes to a number.\nThe prime numbers are the same as prime numbers but are not equal.\nThe prime numbers are the same as prime numbers but are not equal.\nA prime number is a number that is positive.\nA prime number is a number that is positive.\nThe prime numbers are the same as prime",
+     "metrics": {
+      "n_words": 69,
+      "n_chars": 337,
+      "distinct_1": 0.3333333333333333,
+      "distinct_2": 0.4852941176470588,
+      "repeat_4gram_frac": 0.3939393939393939,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 10,
+     "lang": "en",
+     "category": "dialog",
+     "prompt": "Teacher: Today we are talking about the Moon. Student: But why does it look so big when it is close to the horizon? Teacher: That is a genuinely good question.",
+     "generation": "Student: And how does it look like when it is full of liquid water? Teacher: And if it is, what will it look like? Teacher: And what will it look like? Teacher: And what will it look like when it is full of liquid water? Teacher: And what will it look like when it is full of liquid water?\n",
+     "metrics": {
+      "n_words": 59,
+      "n_chars": 290,
+      "distinct_1": 0.3220338983050847,
+      "distinct_2": 0.41379310344827586,
+      "repeat_4gram_frac": 0.5,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 11,
+     "lang": "en",
+     "category": "list",
+     "prompt": "List the main differences between a virus and a bacterium, giving one example of each.",
+     "generation": "\nA bacteria is a group of bacteria that can be identified by a genomic DNA sequence. The DNA sequence, called the bacterial DNA, contains many different types of proteins, called \"molecules,\" that are found in the human body. Most of the bacterial DNA in the body has an outer covering, called the \"microbial layer,\" and it is attached to a",
+     "metrics": {
+      "n_words": 60,
+      "n_chars": 340,
+      "distinct_1": 0.7166666666666667,
+      "distinct_2": 0.9491525423728814,
+      "repeat_4gram_frac": 0.0,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 12,
+     "lang": "en",
+     "category": "code_comment",
+     "prompt": "def load_config(path):\n    with open(path) as f:\n        return json.load(f)",
+     "generation": "\n        return json.load(json.load(f)\n\n        if (path >= 0)\n            json.load(path)\n            json.load(path)\n\n",
+     "metrics": {
+      "n_words": 8,
+      "n_chars": 120,
+      "distinct_1": 0.875,
+      "distinct_2": 1.0,
+      "repeat_4gram_frac": 0.0,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    }
+   ],
+   "aggregate": {
+    "distinct_1": 0.6639069385094066,
+    "distinct_2": 0.8173172532483352,
+    "repeat_4gram_frac": 0.13122105457112632,
+    "empty": 0.0,
+    "hit_eos": 0.0,
+    "early_eos": 0.0,
+    "n_words": 47.0,
+    "n_empty": 0,
+    "n_early_eos": 0,
+    "n_hit_eos": 0
+   }
+  },
+  "greedy_rp": {
+   "rows": [
+    {
+     "prompt_id": 1,
+     "lang": "ru",
+     "category": "narration",
+     "prompt": "Осенью в маленьком приморском городке каждый вечер у причала гас свет. Старый рыбак по имени Тимур приходил туда с неработающей лодкой и сидел, пока не наступал рассвет.",
+     "generation": "\n\nВ ролях \n\n Владимир Соловьев — Гас\n Людмила Гурченко — Гас\n Людмила Иванова — Гас\n Владимир Соколов — Гас\n Владимир Соколов — Гас\n Владимир Соколов — Гас\n Владимир Соколов — Гас\n Владимир Соколов — Гас\n Владимир Соколов — Гас\n Владимир Соколов — Гас\n Владимир Со",
+     "metrics": {
+      "n_words": 44,
+      "n_chars": 264,
+      "distinct_1": 0.25,
+      "distinct_2": 0.32558139534883723,
+      "repeat_4gram_frac": 0.5853658536585366,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 2,
+     "lang": "ru",
+     "category": "encyclopedia",
+     "prompt": "Крапива обыкновенная - многолетнее травянистое растение семейства крапивные, широко распространённое в умеренных широтах. Известна своими жгучими волосками на стеблях и листьях.",
+     "generation": "\n\nРаспространение и экология \nВстречается в Европе, Северной Африке, на Кавказе, в Сибири, на Дальнем Востоке.\n\nПроизрастает в лесах, на лугах, по полям, в садах, на лугах, в горах, на лугах, в горах, на лугах, в горах, на лугах, в горах,",
+     "metrics": {
+      "n_words": 40,
+      "n_chars": 238,
+      "distinct_1": 0.5,
+      "distinct_2": 0.6923076923076923,
+      "repeat_4gram_frac": 0.24324324324324326,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 3,
+     "lang": "ru",
+     "category": "school_explain",
+     "prompt": "Объясни, пожалуйста, простыми словами, что такое фотосинтез и почему он важен для жизни на Земле.",
+     "generation": "\n\nВпервые термин «простые слова» был введён в научный оборот в 1789 году немецким физиком Карлом Линнеем. В 1792 году он был впервые использован в книге «Основы физики» Карла Линнея.\n\nВ 1801 году немецкий учёный Карл Линней опубликовал статью «Общие понятия о фотосинтезе», в которой он предложил термин «простые слова».\n\n",
+     "metrics": {
+      "n_words": 49,
+      "n_chars": 322,
+      "distinct_1": 0.7959183673469388,
+      "distinct_2": 0.9791666666666666,
+      "repeat_4gram_frac": 0.0,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 4,
+     "lang": "ru",
+     "category": "dialog",
+     "prompt": "Учитель: Дети, сегодня мы говорим о воде. Ученик: А что такое вода, учитель? Учитель: Это такой простой вопрос, но ответ удивительный.",
+     "generation": "\n\nВпервые в русском языке слово «учитель» было заимствовано из немецкого языка. В русском языке слово «учитель» впервые было заимствовано из немецкого языка.\n\nВ русском языке слово «учитель» впервые было заимствовано из немецкого языка.\n\nВ русском языке слово «учитель» впервые было заимствовано из немецкого языка.\n\nВ русском языке слово «учитель",
+     "metrics": {
+      "n_words": 49,
+      "n_chars": 347,
+      "distinct_1": 0.2857142857142857,
+      "distinct_2": 0.3125,
+      "repeat_4gram_frac": 0.6304347826086957,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 5,
+     "lang": "ru",
+     "category": "list",
+     "prompt": "Перечисли основные виды транспорта, которыми пользуются в большом городе, и укажи для каждого одно преимущество.",
+     "generation": "\n\nВ городе есть несколько видов транспорта, которые могут быть использованы в качестве транспорта, а также в качестве транспорта, который может быть использован в качестве транспорта, а также в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть использован в качестве транспорта, который может быть",
+     "metrics": {
+      "n_words": 68,
+      "n_chars": 503,
+      "distinct_1": 0.25,
+      "distinct_2": 0.29850746268656714,
+      "repeat_4gram_frac": 0.6615384615384615,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 6,
+     "lang": "ru",
+     "category": "code_comment",
+     "prompt": "def digit_sum(n):\n    # Сумма цифр равна остатку от деления на 9\n    return n % 9",
+     "generation": "\n    return n % 9\n    return n % 9\n    return n % 9\n    return n % 9\n    return n % 9\n    return n % 9\n    return n % 9\n    return n % 9\n    return n % 9\n    return n % 9",
+     "metrics": {
+      "n_words": 40,
+      "n_chars": 170,
+      "distinct_1": 0.1,
+      "distinct_2": 0.10256410256410256,
+      "repeat_4gram_frac": 0.8918918918918919,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 7,
+     "lang": "en",
+     "category": "narration",
+     "prompt": "Every autumn the old lighthouse keeper walked the cliff path before dawn, carrying a lantern that had never once gone out, and the gulls scattered from the rocks as he passed.",
+     "generation": "\nThey were all gone, and the lanterns were gone. The old lighthouse keeper was a man of great courage, and he had been in good company with his friends for many years. He had seen the lighthouse, and he knew that it would be safe to go out on the day when the lighthouse was going down.\nThey were all",
+     "metrics": {
+      "n_words": 60,
+      "n_chars": 300,
+      "distinct_1": 0.7833333333333333,
+      "distinct_2": 0.9491525423728814,
+      "repeat_4gram_frac": 0.0,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 8,
+     "lang": "en",
+     "category": "encyclopedia",
+     "prompt": "The Eurasian magpie is a species of corvid found across Europe and Asia. It is easily recognised by its black and white plumage and by its intelligence in tool use and memory.",
+     "generation": "It is a member of the family Ceratidae.\nThe Eurasian magpie is a small, medium-sized, grey-brown, black-and-white, with a dark brown head and white legs. The eyes are blackish-grey, while the tails are black. The eyes are blackish-grey, with a black",
+     "metrics": {
+      "n_words": 41,
+      "n_chars": 249,
+      "distinct_1": 0.7073170731707317,
+      "distinct_2": 0.875,
+      "repeat_4gram_frac": 0.02631578947368421,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 9,
+     "lang": "en",
+     "category": "school_explain",
+     "prompt": "Explain in simple words what a prime number is and why it matters in mathematics.",
+     "generation": "\n- Explain the importance of numbers in mathematics.\n- Explain how to use a number in math.\n- Explain how to use a number in mathematics.\n- Explain how to use a number in mathematics.\n- Explain how to use a number in mathematics.\n- Explain how to use a number in mathematics.\n- Explain how to use a number",
+     "metrics": {
+      "n_words": 60,
+      "n_chars": 305,
+      "distinct_1": 0.23333333333333334,
+      "distinct_2": 0.2711864406779661,
+      "repeat_4gram_frac": 0.6666666666666666,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 10,
+     "lang": "en",
+     "category": "dialog",
+     "prompt": "Teacher: Today we are talking about the Moon. Student: But why does it look so big when it is close to the horizon? Teacher: That is a genuinely good question.",
+     "generation": "\nTeacher: I think it is a good question. Teacher: What is the moon?\nTeacher: It looks like a giant ball of gas, but it has a very small diameter and is not really a giant ball. So what is the moon?\nTeacher: The moon is in the middle of the solar system. And that is the same as the",
+     "metrics": {
+      "n_words": 59,
+      "n_chars": 281,
+      "distinct_1": 0.6610169491525424,
+      "distinct_2": 0.9137931034482759,
+      "repeat_4gram_frac": 0.017857142857142856,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 11,
+     "lang": "en",
+     "category": "list",
+     "prompt": "List the main differences between a virus and a bacterium, giving one example of each.",
+     "generation": "\nA bacterium is a group of organisms that are made up of many different types of cells. A bacteria is a group of cells that are made up of many different kinds of cells. A bacterium is a group of cells that are made up of many different kinds of cells. A bacterium is a group of cells that are made up of many different kinds of cells.\nA bacterium",
+     "metrics": {
+      "n_words": 70,
+      "n_chars": 347,
+      "distinct_1": 0.2571428571428571,
+      "distinct_2": 0.3333333333333333,
+      "repeat_4gram_frac": 0.5671641791044776,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    },
+    {
+     "prompt_id": 12,
+     "lang": "en",
+     "category": "code_comment",
+     "prompt": "def load_config(path):\n    with open(path) as f:\n        return json.load(f)",
+     "generation": "\n        return json.load(f)\n        return json.load(path)\r\n\r\ndef load_config(self, config, config, config, config, config, config, config, config, config, config, config, config, config, config, config, config, config, config",
+     "metrics": {
+      "n_words": 24,
+      "n_chars": 227,
+      "distinct_1": 0.2916666666666667,
+      "distinct_2": 0.34782608695652173,
+      "repeat_4gram_frac": 0.6190476190476191,
+      "empty": false,
+      "hit_eos": false,
+      "early_eos": false,
+      "n_tokens": 80
+     }
+    }
+   ],
+   "aggregate": {
+    "distinct_1": 0.4262869054883908,
+    "distinct_2": 0.5334099021969037,
+    "repeat_4gram_frac": 0.4091271358408683,
+    "empty": 0.0,
+    "hit_eos": 0.0,
+    "early_eos": 0.0,
+    "n_words": 50.333333333333336,
+    "n_empty": 0,
+    "n_early_eos": 0,
+    "n_hit_eos": 0
+   }
+  }
+ },
+ "facts": {
+  "accuracy": 0.4393939393939394,
+  "n_correct": 29,
+  "n_total": 66,
+  "random_baseline": 0.25,
+  "scoring": "сумма logprob (канон, выбран калибровкой на Qwen2.5-1.5B: 80.3% против 75.8% по среднему)",
+  "accuracy_by_mean_logprob": 0.45454545454545453,
+  "n_correct_by_mean_logprob": 30,
+  "by_language": {
+   "ru": {
+    "accuracy": 0.36363636363636365,
+    "n": 33
+   },
+   "en": {
+    "accuracy": 0.5151515151515151,
+    "n": 33
+   }
+  },
+  "by_category": {
+   "capital": {
+    "accuracy": 0.625,
+    "n": 16
+   },
+   "everyday": {
+    "accuracy": 0.3125,
+    "n": 16
+   },
+   "geography": {
+    "accuracy": 0.5,
+    "n": 8
+   },
+   "math": {
+    "accuracy": 0.0,
+    "n": 4
+   },
+   "science": {
+    "accuracy": 0.45454545454545453,
+    "n": 22
+   }
+  },
+  "rows": [
+   {
+    "id": "ru_01",
+    "lang": "ru",
+    "category": "capital",
+    "prefix": "Столицей Японии является",
+    "correct_option": " Токио.",
+    "scored": [
+     {
+      "option": " Токио.",
+      "mean_logprob": -1.1462953090667725,
+      "sum_logprob": -2.292590618133545,
+      "n_tokens": 2
+     },
+     {
+      "option": " Нара.",
+      "mean_logprob": -4.096459706624349,
+      "sum_logprob": -12.289379119873047,
+      "n_tokens": 3
+     },
+     {
+      "option": " Кобэ.",
+      "mean_logprob": -4.601056098937988,
+      "sum_logprob": -13.803168296813965,
+      "n_tokens": 3
+     },
+     {
+      "option": " Хиросима.",
+      "mean_logprob": -3.000058650970459,
+      "sum_logprob": -9.000175952911377,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -1.1462953090667725,
+    "margin": 1.8537633419036865,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "ru_02",
+    "lang": "ru",
+    "category": "capital",
+    "prefix": "Столицей Франции является",
+    "correct_option": " Париж.",
+    "scored": [
+     {
+      "option": " Лондон.",
+      "mean_logprob": -4.402973890304565,
+      "sum_logprob": -8.80594778060913,
+      "n_tokens": 2
+     },
+     {
+      "option": " Рим.",
+      "mean_logprob": -3.533358335494995,
+      "sum_logprob": -7.06671667098999,
+      "n_tokens": 2
+     },
+     {
+      "option": " Берлин.",
+      "mean_logprob": -4.590193033218384,
+      "sum_logprob": -9.180386066436768,
+      "n_tokens": 2
+     },
+     {
+      "option": " Париж.",
+      "mean_logprob": -1.5917234420776367,
+      "sum_logprob": -3.1834468841552734,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -1.5917234420776367,
+    "margin": 1.9416348934173584,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "ru_03",
+    "lang": "ru",
+    "category": "capital",
+    "prefix": "Столицей Австралии является",
+    "correct_option": " Канберра.",
+    "scored": [
+     {
+      "option": " Брисбен.",
+      "mean_logprob": -2.1675816774368286,
+      "sum_logprob": -8.670326709747314,
+      "n_tokens": 4
+     },
+     {
+      "option": " Аделаида.",
+      "mean_logprob": -2.0179258584976196,
+      "sum_logprob": -8.071703433990479,
+      "n_tokens": 4
+     },
+     {
+      "option": " Канберра.",
+      "mean_logprob": -1.6599513292312622,
+      "sum_logprob": -6.639805316925049,
+      "n_tokens": 4
+     },
+     {
+      "option": " Мельбурн.",
+      "mean_logprob": -1.4473154544830322,
+      "sum_logprob": -5.789261817932129,
+      "n_tokens": 4
+     }
+    ],
+    "correct_mean_logprob": -1.6599513292312622,
+    "margin": -0.21263587474822998,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_04",
+    "lang": "ru",
+    "category": "capital",
+    "prefix": "Столицей Канады является",
+    "correct_option": " Оттава.",
+    "scored": [
+     {
+      "option": " Джафф.",
+      "mean_logprob": -8.399547259012857,
+      "sum_logprob": -25.198641777038574,
+      "n_tokens": 3
+     },
+     {
+      "option": " Оттава.",
+      "mean_logprob": -2.6518074671427407,
+      "sum_logprob": -7.955422401428223,
+      "n_tokens": 3
+     },
+     {
+      "option": " Сидней.",
+      "mean_logprob": -3.503342946370443,
+      "sum_logprob": -10.510028839111328,
+      "n_tokens": 3
+     },
+     {
+      "option": " Фредериктон.",
+      "mean_logprob": -4.532535552978516,
+      "sum_logprob": -13.597606658935547,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -2.6518074671427407,
+    "margin": 0.8515354792277021,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "ru_05",
+    "lang": "ru",
+    "category": "capital",
+    "prefix": "Столицей Турции является",
+    "correct_option": " Анкара.",
+    "scored": [
+     {
+      "option": " Анкара.",
+      "mean_logprob": -2.3120361963907876,
+      "sum_logprob": -6.936108589172363,
+      "n_tokens": 3
+     },
+     {
+      "option": " Стамбул.",
+      "mean_logprob": -1.0912497838338215,
+      "sum_logprob": -3.273749351501465,
+      "n_tokens": 3
+     },
+     {
+      "option": " Измир.",
+      "mean_logprob": -3.0567854245503745,
+      "sum_logprob": -9.170356273651123,
+      "n_tokens": 3
+     },
+     {
+      "option": " Бурса.",
+      "mean_logprob": -3.6884681383768716,
+      "sum_logprob": -11.065404415130615,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -2.3120361963907876,
+    "margin": -1.220786412556966,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_06",
+    "lang": "ru",
+    "category": "capital",
+    "prefix": "Столицей Египта является",
+    "correct_option": " Каир.",
+    "scored": [
+     {
+      "option": " Александрия.",
+      "mean_logprob": -1.7745483716328938,
+      "sum_logprob": -5.323645114898682,
+      "n_tokens": 3
+     },
+     {
+      "option": " Гиза.",
+      "mean_logprob": -3.652092774709066,
+      "sum_logprob": -10.956278324127197,
+      "n_tokens": 3
+     },
+     {
+      "option": " Шэм.",
+      "mean_logprob": -8.575606028238932,
+      "sum_logprob": -25.726818084716797,
+      "n_tokens": 3
+     },
+     {
+      "option": " Каир.",
+      "mean_logprob": -2.0265405972798667,
+      "sum_logprob": -6.0796217918396,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -2.0265405972798667,
+    "margin": -0.2519922256469729,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_07",
+    "lang": "ru",
+    "category": "capital",
+    "prefix": "Столицей Норвегии является",
+    "correct_option": " Осло.",
+    "scored": [
+     {
+      "option": " Хельсинки.",
+      "mean_logprob": -2.459766387939453,
+      "sum_logprob": -7.379299163818359,
+      "n_tokens": 3
+     },
+     {
+      "option": " Стокгольм.",
+      "mean_logprob": -2.0033175150553384,
+      "sum_logprob": -6.009952545166016,
+      "n_tokens": 3
+     },
+     {
+      "option": " Осло.",
+      "mean_logprob": -1.8649005889892578,
+      "sum_logprob": -5.594701766967773,
+      "n_tokens": 3
+     },
+     {
+      "option": " Берген.",
+      "mean_logprob": -2.6211344401041665,
+      "sum_logprob": -7.8634033203125,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -1.8649005889892578,
+    "margin": 0.13841692606608058,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "ru_08",
+    "lang": "ru",
+    "category": "capital",
+    "prefix": "Столицей Швеции является",
+    "correct_option": " Стокгольм.",
+    "scored": [
+     {
+      "option": " Берген.",
+      "mean_logprob": -2.8513795534769693,
+      "sum_logprob": -8.554138660430908,
+      "n_tokens": 3
+     },
+     {
+      "option": " Стокгольм.",
+      "mean_logprob": -0.8862837155659994,
+      "sum_logprob": -2.658851146697998,
+      "n_tokens": 3
+     },
+     {
+      "option": " Осло.",
+      "mean_logprob": -2.13426939646403,
+      "sum_logprob": -6.40280818939209,
+      "n_tokens": 3
+     },
+     {
+      "option": " Хельсинки.",
+      "mean_logprob": -1.9486932754516602,
+      "sum_logprob": -5.8460798263549805,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -0.8862837155659994,
+    "margin": 1.0624095598856607,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "ru_09",
+    "lang": "ru",
+    "category": "science",
+    "prefix": "Ближайшей к Солнцу планетой является",
+    "correct_option": " Меркурий.",
+    "scored": [
+     {
+      "option": " Меркурий.",
+      "mean_logprob": -2.1188215017318726,
+      "sum_logprob": -6.356464505195618,
+      "n_tokens": 3
+     },
+     {
+      "option": " Венера.",
+      "mean_logprob": -1.9939322471618652,
+      "sum_logprob": -5.981796741485596,
+      "n_tokens": 3
+     },
+     {
+      "option": " Сатурн.",
+      "mean_logprob": -2.4601492881774902,
+      "sum_logprob": -7.380447864532471,
+      "n_tokens": 3
+     },
+     {
+      "option": " Юпитер.",
+      "mean_logprob": -2.724024454752604,
+      "sum_logprob": -8.172073364257812,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -2.1188215017318726,
+    "margin": -0.12488925457000732,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_10",
+    "lang": "ru",
+    "category": "science",
+    "prefix": "Самой большой планетой Солнечной системы является",
+    "correct_option": " Юпитер.",
+    "scored": [
+     {
+      "option": " Сатурн.",
+      "mean_logprob": -2.476447423299154,
+      "sum_logprob": -7.429342269897461,
+      "n_tokens": 3
+     },
+     {
+      "option": " Уран.",
+      "mean_logprob": -2.6493889490763345,
+      "sum_logprob": -7.948166847229004,
+      "n_tokens": 3
+     },
+     {
+      "option": " Меркурий.",
+      "mean_logprob": -2.3032021522521973,
+      "sum_logprob": -6.909606456756592,
+      "n_tokens": 3
+     },
+     {
+      "option": " Юпитер.",
+      "mean_logprob": -3.0859973430633545,
+      "sum_logprob": -9.257992029190063,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -3.0859973430633545,
+    "margin": -0.7827951908111572,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_11",
+    "lang": "ru",
+    "category": "science",
+    "prefix": "Самым большим животным на Земле является",
+    "correct_option": " синий кит.",
+    "scored": [
+     {
+      "option": " бурый медведь.",
+      "mean_logprob": -1.650007390975952,
+      "sum_logprob": -8.25003695487976,
+      "n_tokens": 5
+     },
+     {
+      "option": " белый носорог.",
+      "mean_logprob": -2.6497887134552003,
+      "sum_logprob": -13.248943567276001,
+      "n_tokens": 5
+     },
+     {
+      "option": " синий кит.",
+      "mean_logprob": -3.2345381021499633,
+      "sum_logprob": -16.172690510749817,
+      "n_tokens": 5
+     },
+     {
+      "option": " африканский слон.",
+      "mean_logprob": -2.261855411529541,
+      "sum_logprob": -11.309277057647705,
+      "n_tokens": 5
+     }
+    ],
+    "correct_mean_logprob": -3.2345381021499633,
+    "margin": -1.5845307111740112,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_12",
+    "lang": "ru",
+    "category": "science",
+    "prefix": "Самым высоким животным на Земле является",
+    "correct_option": " жираф.",
+    "scored": [
+     {
+      "option": " носорог.",
+      "mean_logprob": -2.6110845804214478,
+      "sum_logprob": -10.444338321685791,
+      "n_tokens": 4
+     },
+     {
+      "option": " жираф.",
+      "mean_logprob": -2.6613084077835083,
+      "sum_logprob": -10.645233631134033,
+      "n_tokens": 4
+     },
+     {
+      "option": " верблюд.",
+      "mean_logprob": -2.936634063720703,
+      "sum_logprob": -11.746536254882812,
+      "n_tokens": 4
+     },
+     {
+      "option": " белый медведь.",
+      "mean_logprob": -2.045660078525543,
+      "sum_logprob": -8.182640314102173,
+      "n_tokens": 4
+     }
+    ],
+    "correct_mean_logprob": -2.6613084077835083,
+    "margin": -0.6156483292579651,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_13",
+    "lang": "ru",
+    "category": "science",
+    "prefix": "Растения при фотосинтезе поглощают из воздуха",
+    "correct_option": " углекислый газ.",
+    "scored": [
+     {
+      "option": " углекислый газ.",
+      "mean_logprob": -1.4548586845397948,
+      "sum_logprob": -7.274293422698975,
+      "n_tokens": 5
+     },
+     {
+      "option": " азотистый газ.",
+      "mean_logprob": -3.0516688346862795,
+      "sum_logprob": -15.258344173431396,
+      "n_tokens": 5
+     },
+     {
+      "option": " хлористый газ.",
+      "mean_logprob": -2.9184667110443114,
+      "sum_logprob": -14.592333555221558,
+      "n_tokens": 5
+     },
+     {
+      "option": " сернистый газ.",
+      "mean_logprob": -2.5409970760345457,
+      "sum_logprob": -12.70498538017273,
+      "n_tokens": 5
+     }
+    ],
+    "correct_mean_logprob": -1.4548586845397948,
+    "margin": 1.0861383914947509,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "ru_14",
+    "lang": "ru",
+    "category": "science",
+    "prefix": "Человек выдыхает в наибольшем количестве",
+    "correct_option": " углекислый газ.",
+    "scored": [
+     {
+      "option": " азотистый газ.",
+      "mean_logprob": -3.3344781398773193,
+      "sum_logprob": -16.672390699386597,
+      "n_tokens": 5
+     },
+     {
+      "option": " хлористый газ.",
+      "mean_logprob": -3.4284470319747924,
+      "sum_logprob": -17.142235159873962,
+      "n_tokens": 5
+     },
+     {
+      "option": " сернистый газ.",
+      "mean_logprob": -4.008343052864075,
+      "sum_logprob": -20.041715264320374,
+      "n_tokens": 5
+     },
+     {
+      "option": " углекислый газ.",
+      "mean_logprob": -2.4960089921951294,
+      "sum_logprob": -12.480044960975647,
+      "n_tokens": 5
+     }
+    ],
+    "correct_mean_logprob": -2.4960089921951294,
+    "margin": 0.8384691476821899,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "ru_15",
+    "lang": "ru",
+    "category": "science",
+    "prefix": "Единицей измерения электрического сопротивления является",
+    "correct_option": " ом.",
+    "scored": [
+     {
+      "option": " ампер.",
+      "mean_logprob": -3.246913274129232,
+      "sum_logprob": -9.740739822387695,
+      "n_tokens": 3
+     },
+     {
+      "option": " вольт.",
+      "mean_logprob": -3.556202252705892,
+      "sum_logprob": -10.668606758117676,
+      "n_tokens": 3
+     },
+     {
+      "option": " ом.",
+      "mean_logprob": -5.251533190409343,
+      "sum_logprob": -15.754599571228027,
+      "n_tokens": 3
+     },
+     {
+      "option": " ватт.",
+      "mean_logprob": -4.96018918355306,
+      "sum_logprob": -14.88056755065918,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -5.251533190409343,
+    "margin": -2.004619916280111,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_16",
+    "lang": "ru",
+    "category": "science",
+    "prefix": "Единицей измерения силы в системе СИ является",
+    "correct_option": " ньютон.",
+    "scored": [
+     {
+      "option": " секунда.",
+      "mean_logprob": -3.192228317260742,
+      "sum_logprob": -9.576684951782227,
+      "n_tokens": 3
+     },
+     {
+      "option": " ньютон.",
+      "mean_logprob": -4.583844184875488,
+      "sum_logprob": -13.751532554626465,
+      "n_tokens": 3
+     },
+     {
+      "option": " ватт.",
+      "mean_logprob": -4.976303577423096,
+      "sum_logprob": -14.928910732269287,
+      "n_tokens": 3
+     },
+     {
+      "option": " килограмм.",
+      "mean_logprob": -3.4214795430501304,
+      "sum_logprob": -10.26443862915039,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -4.583844184875488,
+    "margin": -1.391615867614746,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_17",
+    "lang": "ru",
+    "category": "science",
+    "prefix": "Химическим символом золота является",
+    "correct_option": " Au.",
+    "scored": [
+     {
+      "option": " Au.",
+      "mean_logprob": -9.298500537872314,
+      "sum_logprob": -18.59700107574463,
+      "n_tokens": 2
+     },
+     {
+      "option": " Ag.",
+      "mean_logprob": -7.695793628692627,
+      "sum_logprob": -15.391587257385254,
+      "n_tokens": 2
+     },
+     {
+      "option": " Fe.",
+      "mean_logprob": -6.17602801322937,
+      "sum_logprob": -12.35205602645874,
+      "n_tokens": 2
+     },
+     {
+      "option": " Sn.",
+      "mean_logprob": -8.059205055236816,
+      "sum_logprob": -16.118410110473633,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -9.298500537872314,
+    "margin": -3.1224725246429443,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_18",
+    "lang": "ru",
+    "category": "science",
+    "prefix": "Фильтрует кровь и образует мочу",
+    "correct_option": " почки.",
+    "scored": [
+     {
+      "option": " печень.",
+      "mean_logprob": -4.9228494962056475,
+      "sum_logprob": -14.768548488616943,
+      "n_tokens": 3
+     },
+     {
+      "option": " желудок.",
+      "mean_logprob": -5.154856880505879,
+      "sum_logprob": -15.46457064151764,
+      "n_tokens": 3
+     },
+     {
+      "option": " легкие.",
+      "mean_logprob": -4.987123489379883,
+      "sum_logprob": -14.961370468139648,
+      "n_tokens": 3
+     },
+     {
+      "option": " почки.",
+      "mean_logprob": -3.5465210676193237,
+      "sum_logprob": -10.639563202857971,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -3.5465210676193237,
+    "margin": 1.3763284285863238,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "ru_19",
+    "lang": "ru",
+    "category": "science",
+    "prefix": "Солнечная система вращается вокруг",
+    "correct_option": " Солнца.",
+    "scored": [
+     {
+      "option": " Луны.",
+      "mean_logprob": -3.909844756126404,
+      "sum_logprob": -7.819689512252808,
+      "n_tokens": 2
+     },
+     {
+      "option": " Юпитера.",
+      "mean_logprob": -3.432813882827759,
+      "sum_logprob": -6.865627765655518,
+      "n_tokens": 2
+     },
+     {
+      "option": " Солнца.",
+      "mean_logprob": -1.5117163062095642,
+      "sum_logprob": -3.0234326124191284,
+      "n_tokens": 2
+     },
+     {
+      "option": " Земли.",
+      "mean_logprob": -2.2623690366744995,
+      "sum_logprob": -4.524738073348999,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -1.5117163062095642,
+    "margin": 0.7506527304649353,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "ru_20",
+    "lang": "ru",
+    "category": "everyday",
+    "prefix": "В одной неделе содержится",
+    "correct_option": " семь дней.",
+    "scored": [
+     {
+      "option": " шесть дней.",
+      "mean_logprob": -3.894737402598063,
+      "sum_logprob": -11.68421220779419,
+      "n_tokens": 3
+     },
+     {
+      "option": " семь дней.",
+      "mean_logprob": -4.229765335718791,
+      "sum_logprob": -12.689296007156372,
+      "n_tokens": 3
+     },
+     {
+      "option": " десять дней.",
+      "mean_logprob": -3.97468630472819,
+      "sum_logprob": -11.92405891418457,
+      "n_tokens": 3
+     },
+     {
+      "option": " пять дней.",
+      "mean_logprob": -3.682569901148478,
+      "sum_logprob": -11.047709703445435,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -4.229765335718791,
+    "margin": -0.5471954345703129,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_21",
+    "lang": "ru",
+    "category": "everyday",
+    "prefix": "В сутках содержится",
+    "correct_option": " 24 часа.",
+    "scored": [
+     {
+      "option": " 24 часа.",
+      "mean_logprob": -7.357215245564778,
+      "sum_logprob": -22.071645736694336,
+      "n_tokens": 3
+     },
+     {
+      "option": " 12 часов.",
+      "mean_logprob": -6.847962776819865,
+      "sum_logprob": -20.543888330459595,
+      "n_tokens": 3
+     },
+     {
+      "option": " 36 часов.",
+      "mean_logprob": -7.590683460235596,
+      "sum_logprob": -22.772050380706787,
+      "n_tokens": 3
+     },
+     {
+      "option": " 48 часов.",
+      "mean_logprob": -7.9288943608601885,
+      "sum_logprob": -23.786683082580566,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -7.357215245564778,
+    "margin": -0.5092524687449131,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_22",
+    "lang": "ru",
+    "category": "everyday",
+    "prefix": "Число градусов в развёрнутом угле равно",
+    "correct_option": " 180.",
+    "scored": [
+     {
+      "option": " 90.",
+      "mean_logprob": -4.638438701629639,
+      "sum_logprob": -9.276877403259277,
+      "n_tokens": 2
+     },
+     {
+      "option": " 45.",
+      "mean_logprob": -4.007538557052612,
+      "sum_logprob": -8.015077114105225,
+      "n_tokens": 2
+     },
+     {
+      "option": " 60.",
+      "mean_logprob": -4.0301268100738525,
+      "sum_logprob": -8.060253620147705,
+      "n_tokens": 2
+     },
+     {
+      "option": " 180.",
+      "mean_logprob": -5.3564088344573975,
+      "sum_logprob": -10.712817668914795,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -5.3564088344573975,
+    "margin": -1.3488702774047852,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_23",
+    "lang": "ru",
+    "category": "everyday",
+    "prefix": "Количество сторон у треугольника равно",
+    "correct_option": " трём.",
+    "scored": [
+     {
+      "option": " шести.",
+      "mean_logprob": -3.6171579360961914,
+      "sum_logprob": -7.234315872192383,
+      "n_tokens": 2
+     },
+     {
+      "option": " двум.",
+      "mean_logprob": -3.013195753097534,
+      "sum_logprob": -6.026391506195068,
+      "n_tokens": 2
+     },
+     {
+      "option": " трём.",
+      "mean_logprob": -3.222846269607544,
+      "sum_logprob": -6.445692539215088,
+      "n_tokens": 2
+     },
+     {
+      "option": " пяти.",
+      "mean_logprob": -3.561417579650879,
+      "sum_logprob": -7.122835159301758,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -3.222846269607544,
+    "margin": -0.20965051651000977,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_24",
+    "lang": "ru",
+    "category": "everyday",
+    "prefix": "В одном килограмме содержится граммов",
+    "correct_option": " тысяча.",
+    "scored": [
+     {
+      "option": " десять тысяч.",
+      "mean_logprob": -6.1149693330128985,
+      "sum_logprob": -18.344907999038696,
+      "n_tokens": 3
+     },
+     {
+      "option": " тысяча.",
+      "mean_logprob": -5.295666853586833,
+      "sum_logprob": -15.887000560760498,
+      "n_tokens": 3
+     },
+     {
+      "option": " пятьсот.",
+      "mean_logprob": -5.702282428741455,
+      "sum_logprob": -17.106847286224365,
+      "n_tokens": 3
+     },
+     {
+      "option": " двести.",
+      "mean_logprob": -6.232529958089192,
+      "sum_logprob": -18.697589874267578,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -5.295666853586833,
+    "margin": 0.4066155751546221,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "ru_25",
+    "lang": "ru",
+    "category": "everyday",
+    "prefix": "В одном байте содержится бит",
+    "correct_option": " восемь.",
+    "scored": [
+     {
+      "option": " восемь.",
+      "mean_logprob": -7.885584831237793,
+      "sum_logprob": -15.771169662475586,
+      "n_tokens": 2
+     },
+     {
+      "option": " четыре.",
+      "mean_logprob": -6.888209819793701,
+      "sum_logprob": -13.776419639587402,
+      "n_tokens": 2
+     },
+     {
+      "option": " шесть.",
+      "mean_logprob": -7.3734824657440186,
+      "sum_logprob": -14.746964931488037,
+      "n_tokens": 2
+     },
+     {
+      "option": " десять.",
+      "mean_logprob": -7.437855839729309,
+      "sum_logprob": -14.875711679458618,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -7.885584831237793,
+    "margin": -0.9973750114440918,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_26",
+    "lang": "ru",
+    "category": "everyday",
+    "prefix": "Количество футболистов на поле в стандартном матче равно",
+    "correct_option": " одиннадцати.",
+    "scored": [
+     {
+      "option": " тринадцати.",
+      "mean_logprob": -4.190967559814453,
+      "sum_logprob": -12.57290267944336,
+      "n_tokens": 3
+     },
+     {
+      "option": " четырнадцати.",
+      "mean_logprob": -3.3110198974609375,
+      "sum_logprob": -9.933059692382812,
+      "n_tokens": 3
+     },
+     {
+      "option": " пятнадцати.",
+      "mean_logprob": -3.751410484313965,
+      "sum_logprob": -11.254231452941895,
+      "n_tokens": 3
+     },
+     {
+      "option": " одиннадцати.",
+      "mean_logprob": -3.571778138478597,
+      "sum_logprob": -10.715334415435791,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -3.571778138478597,
+    "margin": -0.26075824101765965,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_27",
+    "lang": "ru",
+    "category": "everyday",
+    "prefix": "Температура кипения воды при нормальном давлении равна",
+    "correct_option": " 100 градусов.",
+    "scored": [
+     {
+      "option": " 150 градусов.",
+      "mean_logprob": -5.168951988220215,
+      "sum_logprob": -15.506855964660645,
+      "n_tokens": 3
+     },
+     {
+      "option": " 0 градусов.",
+      "mean_logprob": -3.7892568111419678,
+      "sum_logprob": -11.367770433425903,
+      "n_tokens": 3
+     },
+     {
+      "option": " 100 градусов.",
+      "mean_logprob": -4.7391126950581866,
+      "sum_logprob": -14.21733808517456,
+      "n_tokens": 3
+     },
+     {
+      "option": " 50 градусов.",
+      "mean_logprob": -4.77335786819458,
+      "sum_logprob": -14.32007360458374,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -4.7391126950581866,
+    "margin": -0.9498558839162188,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_28",
+    "lang": "ru",
+    "category": "geography",
+    "prefix": "Крупнейшей страной мира по площади является",
+    "correct_option": " Россия.",
+    "scored": [
+     {
+      "option": " Индия.",
+      "mean_logprob": -3.662348747253418,
+      "sum_logprob": -7.324697494506836,
+      "n_tokens": 2
+     },
+     {
+      "option": " Россия.",
+      "mean_logprob": -2.4666476249694824,
+      "sum_logprob": -4.933295249938965,
+      "n_tokens": 2
+     },
+     {
+      "option": " Канада.",
+      "mean_logprob": -3.644940137863159,
+      "sum_logprob": -7.289880275726318,
+      "n_tokens": 2
+     },
+     {
+      "option": " Китай.",
+      "mean_logprob": -2.9980695247650146,
+      "sum_logprob": -5.996139049530029,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -2.4666476249694824,
+    "margin": 0.5314218997955322,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "ru_29",
+    "lang": "ru",
+    "category": "geography",
+    "prefix": "Самым большим океаном на Земле является",
+    "correct_option": " Тихий океан.",
+    "scored": [
+     {
+      "option": " Тихий океан.",
+      "mean_logprob": -1.5099804997444153,
+      "sum_logprob": -6.039921998977661,
+      "n_tokens": 4
+     },
+     {
+      "option": " Атлантический океан.",
+      "mean_logprob": -1.6404269337654114,
+      "sum_logprob": -6.5617077350616455,
+      "n_tokens": 4
+     },
+     {
+      "option": " Индийский океан.",
+      "mean_logprob": -2.289469063282013,
+      "sum_logprob": -9.157876253128052,
+      "n_tokens": 4
+     },
+     {
+      "option": " Арктический.",
+      "mean_logprob": -3.298900842666626,
+      "sum_logprob": -13.195603370666504,
+      "n_tokens": 4
+     }
+    ],
+    "correct_mean_logprob": -1.5099804997444153,
+    "margin": 0.1304464340209961,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "ru_30",
+    "lang": "ru",
+    "category": "geography",
+    "prefix": "Материком, на котором расположена пустыня Сахара, является",
+    "correct_option": " Африка.",
+    "scored": [
+     {
+      "option": " Азия.",
+      "mean_logprob": -6.63761568069458,
+      "sum_logprob": -13.27523136138916,
+      "n_tokens": 2
+     },
+     {
+      "option": " Европа.",
+      "mean_logprob": -5.8548232316970825,
+      "sum_logprob": -11.709646463394165,
+      "n_tokens": 2
+     },
+     {
+      "option": " Австралия.",
+      "mean_logprob": -5.951069355010986,
+      "sum_logprob": -11.902138710021973,
+      "n_tokens": 2
+     },
+     {
+      "option": " Африка.",
+      "mean_logprob": -6.509123802185059,
+      "sum_logprob": -13.018247604370117,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -6.509123802185059,
+    "margin": -0.6543005704879761,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_31",
+    "lang": "ru",
+    "category": "geography",
+    "prefix": "Количество континентов на Земле равно",
+    "correct_option": " семи.",
+    "scored": [
+     {
+      "option": " шести.",
+      "mean_logprob": -4.2976460456848145,
+      "sum_logprob": -8.595292091369629,
+      "n_tokens": 2
+     },
+     {
+      "option": " восьми.",
+      "mean_logprob": -4.862483501434326,
+      "sum_logprob": -9.724967002868652,
+      "n_tokens": 2
+     },
+     {
+      "option": " семи.",
+      "mean_logprob": -4.654785633087158,
+      "sum_logprob": -9.309571266174316,
+      "n_tokens": 2
+     },
+     {
+      "option": " пяти.",
+      "mean_logprob": -4.061166524887085,
+      "sum_logprob": -8.12233304977417,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -4.654785633087158,
+    "margin": -0.5936191082000732,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_32",
+    "lang": "ru",
+    "category": "math",
+    "prefix": "Если сложить 15 и 27, получится",
+    "correct_option": " 42.",
+    "scored": [
+     {
+      "option": " 52.",
+      "mean_logprob": -4.751958847045898,
+      "sum_logprob": -9.503917694091797,
+      "n_tokens": 2
+     },
+     {
+      "option": " 42.",
+      "mean_logprob": -4.818699359893799,
+      "sum_logprob": -9.637398719787598,
+      "n_tokens": 2
+     },
+     {
+      "option": " 32.",
+      "mean_logprob": -4.420658826828003,
+      "sum_logprob": -8.841317653656006,
+      "n_tokens": 2
+     },
+     {
+      "option": " 41.",
+      "mean_logprob": -4.3974668979644775,
+      "sum_logprob": -8.794933795928955,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -4.818699359893799,
+    "margin": -0.4212324619293213,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "ru_33",
+    "lang": "ru",
+    "category": "math",
+    "prefix": "Наименьшее простое число равно",
+    "correct_option": " двум.",
+    "scored": [
+     {
+      "option": " двум.",
+      "mean_logprob": -3.738661766052246,
+      "sum_logprob": -7.477323532104492,
+      "n_tokens": 2
+     },
+     {
+      "option": " трём.",
+      "mean_logprob": -3.9441001415252686,
+      "sum_logprob": -7.888200283050537,
+      "n_tokens": 2
+     },
+     {
+      "option": " пяти.",
+      "mean_logprob": -3.732682466506958,
+      "sum_logprob": -7.465364933013916,
+      "n_tokens": 2
+     },
+     {
+      "option": " семи.",
+      "mean_logprob": -4.474499702453613,
+      "sum_logprob": -8.948999404907227,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -3.738661766052246,
+    "margin": -0.005979299545288086,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_01",
+    "lang": "en",
+    "category": "capital",
+    "prefix": "The capital of Japan is",
+    "correct_option": " Tokyo.",
+    "scored": [
+     {
+      "option": " Tokyo.",
+      "mean_logprob": -2.2354108492533364,
+      "sum_logprob": -6.70623254776001,
+      "n_tokens": 3
+     },
+     {
+      "option": " Kyoto.",
+      "mean_logprob": -2.01204252243042,
+      "sum_logprob": -6.03612756729126,
+      "n_tokens": 3
+     },
+     {
+      "option": " Kobe.",
+      "mean_logprob": -2.898205121358236,
+      "sum_logprob": -8.694615364074707,
+      "n_tokens": 3
+     },
+     {
+      "option": " Seoul.",
+      "mean_logprob": -2.4848152796427407,
+      "sum_logprob": -7.454445838928223,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -2.2354108492533364,
+    "margin": -0.22336832682291652,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_02",
+    "lang": "en",
+    "category": "capital",
+    "prefix": "The capital of France is",
+    "correct_option": " Paris.",
+    "scored": [
+     {
+      "option": " London.",
+      "mean_logprob": -5.100125312805176,
+      "sum_logprob": -10.200250625610352,
+      "n_tokens": 2
+     },
+     {
+      "option": " Rome.",
+      "mean_logprob": -3.7645533084869385,
+      "sum_logprob": -7.529106616973877,
+      "n_tokens": 2
+     },
+     {
+      "option": " Berlin.",
+      "mean_logprob": -5.392245769500732,
+      "sum_logprob": -10.784491539001465,
+      "n_tokens": 2
+     },
+     {
+      "option": " Paris.",
+      "mean_logprob": -1.6494150161743164,
+      "sum_logprob": -3.298830032348633,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -1.6494150161743164,
+    "margin": 2.115138292312622,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_03",
+    "lang": "en",
+    "category": "capital",
+    "prefix": "The capital of Australia is",
+    "correct_option": " Canberra.",
+    "scored": [
+     {
+      "option": " Melbourne.",
+      "mean_logprob": -0.8403620719909668,
+      "sum_logprob": -3.361448287963867,
+      "n_tokens": 4
+     },
+     {
+      "option": " Adelaide.",
+      "mean_logprob": -1.3896794319152832,
+      "sum_logprob": -5.558717727661133,
+      "n_tokens": 4
+     },
+     {
+      "option": " Canberra.",
+      "mean_logprob": -0.941972017288208,
+      "sum_logprob": -3.767888069152832,
+      "n_tokens": 4
+     },
+     {
+      "option": " Sydney.",
+      "mean_logprob": -0.9252970218658447,
+      "sum_logprob": -3.701188087463379,
+      "n_tokens": 4
+     }
+    ],
+    "correct_mean_logprob": -0.941972017288208,
+    "margin": -0.10160994529724121,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_04",
+    "lang": "en",
+    "category": "capital",
+    "prefix": "The capital of Canada is",
+    "correct_option": " Ottawa.",
+    "scored": [
+     {
+      "option": " Victoria.",
+      "mean_logprob": -2.4033214251200357,
+      "sum_logprob": -7.209964275360107,
+      "n_tokens": 3
+     },
+     {
+      "option": " Ottawa.",
+      "mean_logprob": -1.8415902455647786,
+      "sum_logprob": -5.524770736694336,
+      "n_tokens": 3
+     },
+     {
+      "option": " Montreal.",
+      "mean_logprob": -1.4059715270996094,
+      "sum_logprob": -4.217914581298828,
+      "n_tokens": 3
+     },
+     {
+      "option": " Seattle.",
+      "mean_logprob": -2.33278226852417,
+      "sum_logprob": -6.99834680557251,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -1.8415902455647786,
+    "margin": -0.4356187184651692,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_05",
+    "lang": "en",
+    "category": "capital",
+    "prefix": "The capital of Turkey is",
+    "correct_option": " Ankara.",
+    "scored": [
+     {
+      "option": " Ankara.",
+      "mean_logprob": -1.3372628688812256,
+      "sum_logprob": -5.349051475524902,
+      "n_tokens": 4
+     },
+     {
+      "option": " Bursa.",
+      "mean_logprob": -2.2149014472961426,
+      "sum_logprob": -8.85960578918457,
+      "n_tokens": 4
+     },
+     {
+      "option": " Antalya.",
+      "mean_logprob": -1.7876935005187988,
+      "sum_logprob": -7.150774002075195,
+      "n_tokens": 4
+     },
+     {
+      "option": " Sofia.",
+      "mean_logprob": -2.158297300338745,
+      "sum_logprob": -8.63318920135498,
+      "n_tokens": 4
+     }
+    ],
+    "correct_mean_logprob": -1.3372628688812256,
+    "margin": 0.45043063163757324,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_06",
+    "lang": "en",
+    "category": "capital",
+    "prefix": "The capital of Norway is",
+    "correct_option": " Oslo.",
+    "scored": [
+     {
+      "option": " Bergen.",
+      "mean_logprob": -2.428489367167155,
+      "sum_logprob": -7.285468101501465,
+      "n_tokens": 3
+     },
+     {
+      "option": " Madrid.",
+      "mean_logprob": -3.6324192682902017,
+      "sum_logprob": -10.897257804870605,
+      "n_tokens": 3
+     },
+     {
+      "option": " Vienna.",
+      "mean_logprob": -3.5620622634887695,
+      "sum_logprob": -10.686186790466309,
+      "n_tokens": 3
+     },
+     {
+      "option": " Oslo.",
+      "mean_logprob": -1.3498694101969402,
+      "sum_logprob": -4.04960823059082,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -1.3498694101969402,
+    "margin": 1.0786199569702146,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_07",
+    "lang": "en",
+    "category": "capital",
+    "prefix": "The capital of Sweden is",
+    "correct_option": " Stockholm.",
+    "scored": [
+     {
+      "option": " Gothenburg.",
+      "mean_logprob": -1.2297818183898925,
+      "sum_logprob": -6.148909091949463,
+      "n_tokens": 5
+     },
+     {
+      "option": " Aalborg.",
+      "mean_logprob": -2.039408302307129,
+      "sum_logprob": -10.197041511535645,
+      "n_tokens": 5
+     },
+     {
+      "option": " Stockholm.",
+      "mean_logprob": -0.47983036041259763,
+      "sum_logprob": -2.3991518020629883,
+      "n_tokens": 5
+     },
+     {
+      "option": " Helsinki.",
+      "mean_logprob": -1.0411247253417968,
+      "sum_logprob": -5.205623626708984,
+      "n_tokens": 5
+     }
+    ],
+    "correct_mean_logprob": -0.47983036041259763,
+    "margin": 0.5612943649291992,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_08",
+    "lang": "en",
+    "category": "capital",
+    "prefix": "The capital of Brazil is",
+    "correct_option": " Brasilia.",
+    "scored": [
+     {
+      "option": " Cordoba.",
+      "mean_logprob": -2.634557914733887,
+      "sum_logprob": -13.172789573669434,
+      "n_tokens": 5
+     },
+     {
+      "option": " Brasilia.",
+      "mean_logprob": -1.5502704620361327,
+      "sum_logprob": -7.751352310180664,
+      "n_tokens": 5
+     },
+     {
+      "option": " Montevideo.",
+      "mean_logprob": -1.7600133895874024,
+      "sum_logprob": -8.800066947937012,
+      "n_tokens": 5
+     },
+     {
+      "option": " Asuncion.",
+      "mean_logprob": -2.3228225708007812,
+      "sum_logprob": -11.614112854003906,
+      "n_tokens": 5
+     }
+    ],
+    "correct_mean_logprob": -1.5502704620361327,
+    "margin": 0.20974292755126966,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_09",
+    "lang": "en",
+    "category": "science",
+    "prefix": "The planet closest to the Sun is",
+    "correct_option": " Mercury.",
+    "scored": [
+     {
+      "option": " Mercury.",
+      "mean_logprob": -2.325319766998291,
+      "sum_logprob": -6.975959300994873,
+      "n_tokens": 3
+     },
+     {
+      "option": " Venus.",
+      "mean_logprob": -2.763871510823568,
+      "sum_logprob": -8.291614532470703,
+      "n_tokens": 3
+     },
+     {
+      "option": " Saturn.",
+      "mean_logprob": -3.0033618609110513,
+      "sum_logprob": -9.010085582733154,
+      "n_tokens": 3
+     },
+     {
+      "option": " Charon.",
+      "mean_logprob": -3.2704197565714517,
+      "sum_logprob": -9.811259269714355,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -2.325319766998291,
+    "margin": 0.43855174382527684,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_10",
+    "lang": "en",
+    "category": "science",
+    "prefix": "The largest planet in the solar system is",
+    "correct_option": " Jupiter.",
+    "scored": [
+     {
+      "option": " Neptune.",
+      "mean_logprob": -1.5593923330307007,
+      "sum_logprob": -6.237569332122803,
+      "n_tokens": 4
+     },
+     {
+      "option": " Uranus.",
+      "mean_logprob": -1.489913821220398,
+      "sum_logprob": -5.959655284881592,
+      "n_tokens": 4
+     },
+     {
+      "option": " Pluto.",
+      "mean_logprob": -1.959180235862732,
+      "sum_logprob": -7.836720943450928,
+      "n_tokens": 4
+     },
+     {
+      "option": " Jupiter.",
+      "mean_logprob": -1.3227301836013794,
+      "sum_logprob": -5.290920734405518,
+      "n_tokens": 4
+     }
+    ],
+    "correct_mean_logprob": -1.3227301836013794,
+    "margin": 0.16718363761901855,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_11",
+    "lang": "en",
+    "category": "science",
+    "prefix": "The largest animal on Earth is",
+    "correct_option": " the blue whale.",
+    "scored": [
+     {
+      "option": " the polar bear.",
+      "mean_logprob": -1.5697454452514648,
+      "sum_logprob": -7.848727226257324,
+      "n_tokens": 5
+     },
+     {
+      "option": " the walrus.",
+      "mean_logprob": -2.014078712463379,
+      "sum_logprob": -10.070393562316895,
+      "n_tokens": 5
+     },
+     {
+      "option": " the blue whale.",
+      "mean_logprob": -1.7542367935180665,
+      "sum_logprob": -8.771183967590332,
+      "n_tokens": 5
+     },
+     {
+      "option": " the elephant.",
+      "mean_logprob": -1.041147232055664,
+      "sum_logprob": -5.20573616027832,
+      "n_tokens": 5
+     }
+    ],
+    "correct_mean_logprob": -1.7542367935180665,
+    "margin": -0.7130895614624024,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_12",
+    "lang": "en",
+    "category": "science",
+    "prefix": "The tallest animal on Earth is",
+    "correct_option": " the giraffe.",
+    "scored": [
+     {
+      "option": " the gorilla.",
+      "mean_logprob": -2.0519255638122558,
+      "sum_logprob": -10.25962781906128,
+      "n_tokens": 5
+     },
+     {
+      "option": " the giraffe.",
+      "mean_logprob": -1.585406223932902,
+      "sum_logprob": -9.512437343597412,
+      "n_tokens": 6
+     },
+     {
+      "option": " the ostrich.",
+      "mean_logprob": -1.5909683227539062,
+      "sum_logprob": -7.954841613769531,
+      "n_tokens": 5
+     },
+     {
+      "option": " the walrus.",
+      "mean_logprob": -2.320016860961914,
+      "sum_logprob": -11.60008430480957,
+      "n_tokens": 5
+     }
+    ],
+    "correct_mean_logprob": -1.585406223932902,
+    "margin": 0.005562098821004113,
+    "is_correct": false,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_13",
+    "lang": "en",
+    "category": "science",
+    "prefix": "Plants take in during photosynthesis",
+    "correct_option": " carbon dioxide.",
+    "scored": [
+     {
+      "option": " carbon dioxide.",
+      "mean_logprob": -2.2627079010009767,
+      "sum_logprob": -11.313539505004883,
+      "n_tokens": 5
+     },
+     {
+      "option": " carbon monoxide.",
+      "mean_logprob": -3.556432914733887,
+      "sum_logprob": -17.782164573669434,
+      "n_tokens": 5
+     },
+     {
+      "option": " water vapour.",
+      "mean_logprob": -3.022072982788086,
+      "sum_logprob": -15.11036491394043,
+      "n_tokens": 5
+     },
+     {
+      "option": " hydrogen peroxide.",
+      "mean_logprob": -3.4671022415161135,
+      "sum_logprob": -17.335511207580566,
+      "n_tokens": 5
+     }
+    ],
+    "correct_mean_logprob": -2.2627079010009767,
+    "margin": 0.7593650817871094,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_14",
+    "lang": "en",
+    "category": "science",
+    "prefix": "The gas that humans exhale the most of is",
+    "correct_option": " carbon dioxide.",
+    "scored": [
+     {
+      "option": " carbon monoxide.",
+      "mean_logprob": -1.6093488693237306,
+      "sum_logprob": -8.046744346618652,
+      "n_tokens": 5
+     },
+     {
+      "option": " water vapour.",
+      "mean_logprob": -1.9769109725952148,
+      "sum_logprob": -9.884554862976074,
+      "n_tokens": 5
+     },
+     {
+      "option": " hydrogen peroxide.",
+      "mean_logprob": -2.046091842651367,
+      "sum_logprob": -10.230459213256836,
+      "n_tokens": 5
+     },
+     {
+      "option": " carbon dioxide.",
+      "mean_logprob": -1.0746767044067382,
+      "sum_logprob": -5.373383522033691,
+      "n_tokens": 5
+     }
+    ],
+    "correct_mean_logprob": -1.0746767044067382,
+    "margin": 0.5346721649169923,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_15",
+    "lang": "en",
+    "category": "science",
+    "prefix": "The unit of electrical resistance is the",
+    "correct_option": " ohm.",
+    "scored": [
+     {
+      "option": " joule.",
+      "mean_logprob": -4.216895580291748,
+      "sum_logprob": -16.867582321166992,
+      "n_tokens": 4
+     },
+     {
+      "option": " the newton.",
+      "mean_logprob": -6.9548317193984985,
+      "sum_logprob": -27.819326877593994,
+      "n_tokens": 4
+     },
+     {
+      "option": " ohm.",
+      "mean_logprob": -3.9376498460769653,
+      "sum_logprob": -15.750599384307861,
+      "n_tokens": 4
+     },
+     {
+      "option": " ampere.",
+      "mean_logprob": -3.8491674661636353,
+      "sum_logprob": -15.396669864654541,
+      "n_tokens": 4
+     }
+    ],
+    "correct_mean_logprob": -3.9376498460769653,
+    "margin": -0.08848237991333008,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_16",
+    "lang": "en",
+    "category": "science",
+    "prefix": "The unit of force in the SI system is the",
+    "correct_option": " the newton.",
+    "scored": [
+     {
+      "option": " the metre.",
+      "mean_logprob": -4.846283674240112,
+      "sum_logprob": -19.38513469696045,
+      "n_tokens": 4
+     },
+     {
+      "option": " the newton.",
+      "mean_logprob": -6.442506909370422,
+      "sum_logprob": -25.77002763748169,
+      "n_tokens": 4
+     },
+     {
+      "option": " the watt.",
+      "mean_logprob": -5.482492923736572,
+      "sum_logprob": -21.92997169494629,
+      "n_tokens": 4
+     },
+     {
+      "option": " the pascal.",
+      "mean_logprob": -6.871142148971558,
+      "sum_logprob": -27.48456859588623,
+      "n_tokens": 4
+     }
+    ],
+    "correct_mean_logprob": -6.442506909370422,
+    "margin": -1.59622323513031,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_17",
+    "lang": "en",
+    "category": "science",
+    "prefix": "The chemical symbol for gold is",
+    "correct_option": " Au.",
+    "scored": [
+     {
+      "option": " Au.",
+      "mean_logprob": -5.677818298339844,
+      "sum_logprob": -11.355636596679688,
+      "n_tokens": 2
+     },
+     {
+      "option": " Ag.",
+      "mean_logprob": -6.256998062133789,
+      "sum_logprob": -12.513996124267578,
+      "n_tokens": 2
+     },
+     {
+      "option": " Fe.",
+      "mean_logprob": -5.115150451660156,
+      "sum_logprob": -10.230300903320312,
+      "n_tokens": 2
+     },
+     {
+      "option": " Sn.",
+      "mean_logprob": -6.198840141296387,
+      "sum_logprob": -12.397680282592773,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -5.677818298339844,
+    "margin": -0.5626678466796875,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_18",
+    "lang": "en",
+    "category": "science",
+    "prefix": "The organ that filters blood and produces urine is the",
+    "correct_option": " the kidneys.",
+    "scored": [
+     {
+      "option": " the stomach.",
+      "mean_logprob": -3.247832489013672,
+      "sum_logprob": -16.23916244506836,
+      "n_tokens": 5
+     },
+     {
+      "option": " the spleen.",
+      "mean_logprob": -3.6060081481933595,
+      "sum_logprob": -18.030040740966797,
+      "n_tokens": 5
+     },
+     {
+      "option": " the pancreas.",
+      "mean_logprob": -3.575277328491211,
+      "sum_logprob": -17.876386642456055,
+      "n_tokens": 5
+     },
+     {
+      "option": " the kidneys.",
+      "mean_logprob": -2.927868461608887,
+      "sum_logprob": -14.639342308044434,
+      "n_tokens": 5
+     }
+    ],
+    "correct_mean_logprob": -2.927868461608887,
+    "margin": 0.31996402740478525,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_19",
+    "lang": "en",
+    "category": "science",
+    "prefix": "The solar system revolves around",
+    "correct_option": " the Sun.",
+    "scored": [
+     {
+      "option": " the Moon.",
+      "mean_logprob": -2.621667226155599,
+      "sum_logprob": -7.865001678466797,
+      "n_tokens": 3
+     },
+     {
+      "option": " Venus.",
+      "mean_logprob": -2.905447324117025,
+      "sum_logprob": -8.716341972351074,
+      "n_tokens": 3
+     },
+     {
+      "option": " the Sun.",
+      "mean_logprob": -1.0407180786132812,
+      "sum_logprob": -3.1221542358398438,
+      "n_tokens": 3
+     },
+     {
+      "option": " the Earth.",
+      "mean_logprob": -1.7632503509521484,
+      "sum_logprob": -5.289751052856445,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -1.0407180786132812,
+    "margin": 0.7225322723388672,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_20",
+    "lang": "en",
+    "category": "everyday",
+    "prefix": "A week contains",
+    "correct_option": " seven days.",
+    "scored": [
+     {
+      "option": " six days.",
+      "mean_logprob": -2.810549736022949,
+      "sum_logprob": -8.431649208068848,
+      "n_tokens": 3
+     },
+     {
+      "option": " seven days.",
+      "mean_logprob": -2.457524617513021,
+      "sum_logprob": -7.3725738525390625,
+      "n_tokens": 3
+     },
+     {
+      "option": " ten days.",
+      "mean_logprob": -2.509174346923828,
+      "sum_logprob": -7.527523040771484,
+      "n_tokens": 3
+     },
+     {
+      "option": " five days.",
+      "mean_logprob": -2.2960936228434243,
+      "sum_logprob": -6.888280868530273,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -2.457524617513021,
+    "margin": -0.16143099466959665,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_21",
+    "lang": "en",
+    "category": "everyday",
+    "prefix": "A day contains",
+    "correct_option": " 24 hours.",
+    "scored": [
+     {
+      "option": " 24 hours.",
+      "mean_logprob": -3.311976591746012,
+      "sum_logprob": -9.935929775238037,
+      "n_tokens": 3
+     },
+     {
+      "option": " 12 hours.",
+      "mean_logprob": -3.4097835222880044,
+      "sum_logprob": -10.229350566864014,
+      "n_tokens": 3
+     },
+     {
+      "option": " 36 hours.",
+      "mean_logprob": -3.910846710205078,
+      "sum_logprob": -11.732540130615234,
+      "n_tokens": 3
+     },
+     {
+      "option": " 48 hours.",
+      "mean_logprob": -3.7037878036499023,
+      "sum_logprob": -11.111363410949707,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -3.311976591746012,
+    "margin": 0.09780693054199219,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_22",
+    "lang": "en",
+    "category": "everyday",
+    "prefix": "A straight angle measures",
+    "correct_option": " 180 degrees.",
+    "scored": [
+     {
+      "option": " 90 degrees.",
+      "mean_logprob": -3.215675671895345,
+      "sum_logprob": -9.647027015686035,
+      "n_tokens": 3
+     },
+     {
+      "option": " 45 degrees.",
+      "mean_logprob": -3.3534984588623047,
+      "sum_logprob": -10.060495376586914,
+      "n_tokens": 3
+     },
+     {
+      "option": " 60 degrees.",
+      "mean_logprob": -3.6106395721435547,
+      "sum_logprob": -10.831918716430664,
+      "n_tokens": 3
+     },
+     {
+      "option": " 180 degrees.",
+      "mean_logprob": -3.4593019485473633,
+      "sum_logprob": -10.37790584564209,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -3.4593019485473633,
+    "margin": -0.24362627665201808,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_23",
+    "lang": "en",
+    "category": "everyday",
+    "prefix": "The number of sides of a triangle is",
+    "correct_option": " three.",
+    "scored": [
+     {
+      "option": " five.",
+      "mean_logprob": -5.420138359069824,
+      "sum_logprob": -10.840276718139648,
+      "n_tokens": 2
+     },
+     {
+      "option": " six.",
+      "mean_logprob": -5.495490074157715,
+      "sum_logprob": -10.99098014831543,
+      "n_tokens": 2
+     },
+     {
+      "option": " three.",
+      "mean_logprob": -5.226984262466431,
+      "sum_logprob": -10.453968524932861,
+      "n_tokens": 2
+     },
+     {
+      "option": " four.",
+      "mean_logprob": -5.437446355819702,
+      "sum_logprob": -10.874892711639404,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -5.226984262466431,
+    "margin": 0.19315409660339355,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_24",
+    "lang": "en",
+    "category": "everyday",
+    "prefix": "A kilogram contains",
+    "correct_option": " 1000 grams.",
+    "scored": [
+     {
+      "option": " 200 grams.",
+      "mean_logprob": -2.7645082473754883,
+      "sum_logprob": -11.058032989501953,
+      "n_tokens": 4
+     },
+     {
+      "option": " 1000 grams.",
+      "mean_logprob": -2.632026791572571,
+      "sum_logprob": -10.528107166290283,
+      "n_tokens": 4
+     },
+     {
+      "option": " 100 grams.",
+      "mean_logprob": -2.162241220474243,
+      "sum_logprob": -8.648964881896973,
+      "n_tokens": 4
+     },
+     {
+      "option": " 500 grams.",
+      "mean_logprob": -2.931896924972534,
+      "sum_logprob": -11.727587699890137,
+      "n_tokens": 4
+     }
+    ],
+    "correct_mean_logprob": -2.632026791572571,
+    "margin": -0.46978557109832764,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_25",
+    "lang": "en",
+    "category": "everyday",
+    "prefix": "A byte contains",
+    "correct_option": " eight bits.",
+    "scored": [
+     {
+      "option": " eight bits.",
+      "mean_logprob": -2.5179758071899414,
+      "sum_logprob": -10.071903228759766,
+      "n_tokens": 4
+     },
+     {
+      "option": " four bits.",
+      "mean_logprob": -2.5120742321014404,
+      "sum_logprob": -10.048296928405762,
+      "n_tokens": 4
+     },
+     {
+      "option": " twenty bits.",
+      "mean_logprob": -3.4695013761520386,
+      "sum_logprob": -13.878005504608154,
+      "n_tokens": 4
+     },
+     {
+      "option": " six bits.",
+      "mean_logprob": -2.681133270263672,
+      "sum_logprob": -10.724533081054688,
+      "n_tokens": 4
+     }
+    ],
+    "correct_mean_logprob": -2.5179758071899414,
+    "margin": -0.0059015750885009766,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_26",
+    "lang": "en",
+    "category": "everyday",
+    "prefix": "The number of players on the field in a standard football match is",
+    "correct_option": " eleven.",
+    "scored": [
+     {
+      "option": " thirteen.",
+      "mean_logprob": -3.796704053878784,
+      "sum_logprob": -15.186816215515137,
+      "n_tokens": 4
+     },
+     {
+      "option": " nineteen.",
+      "mean_logprob": -4.074918746948242,
+      "sum_logprob": -16.29967498779297,
+      "n_tokens": 4
+     },
+     {
+      "option": " seventeen.",
+      "mean_logprob": -3.3106818199157715,
+      "sum_logprob": -13.242727279663086,
+      "n_tokens": 4
+     },
+     {
+      "option": " eleven.",
+      "mean_logprob": -3.1783151626586914,
+      "sum_logprob": -12.713260650634766,
+      "n_tokens": 4
+     }
+    ],
+    "correct_mean_logprob": -3.1783151626586914,
+    "margin": 0.13236665725708008,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_27",
+    "lang": "en",
+    "category": "everyday",
+    "prefix": "Water boils at a temperature of",
+    "correct_option": " 100 degrees Celsius.",
+    "scored": [
+     {
+      "option": " 0 degrees Celsius.",
+      "mean_logprob": -1.661633809407552,
+      "sum_logprob": -9.969802856445312,
+      "n_tokens": 6
+     },
+     {
+      "option": " 200 degrees Celsius.",
+      "mean_logprob": -1.7009890874226887,
+      "sum_logprob": -10.205934524536133,
+      "n_tokens": 6
+     },
+     {
+      "option": " 100 degrees Celsius.",
+      "mean_logprob": -1.3047804832458496,
+      "sum_logprob": -7.828682899475098,
+      "n_tokens": 6
+     },
+     {
+      "option": " 50 degrees Celsius.",
+      "mean_logprob": -1.5202167828877766,
+      "sum_logprob": -9.12130069732666,
+      "n_tokens": 6
+     }
+    ],
+    "correct_mean_logprob": -1.3047804832458496,
+    "margin": 0.215436299641927,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_28",
+    "lang": "en",
+    "category": "geography",
+    "prefix": "The largest country in the world by area is",
+    "correct_option": " Russia.",
+    "scored": [
+     {
+      "option": " India.",
+      "mean_logprob": -2.1090612411499023,
+      "sum_logprob": -4.218122482299805,
+      "n_tokens": 2
+     },
+     {
+      "option": " Russia.",
+      "mean_logprob": -2.3474316596984863,
+      "sum_logprob": -4.694863319396973,
+      "n_tokens": 2
+     },
+     {
+      "option": " Canada.",
+      "mean_logprob": -2.20914888381958,
+      "sum_logprob": -4.41829776763916,
+      "n_tokens": 2
+     },
+     {
+      "option": " China.",
+      "mean_logprob": -1.7833266258239746,
+      "sum_logprob": -3.566653251647949,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -2.3474316596984863,
+    "margin": -0.5641050338745117,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_29",
+    "lang": "en",
+    "category": "geography",
+    "prefix": "The largest ocean on Earth is",
+    "correct_option": " the Pacific.",
+    "scored": [
+     {
+      "option": " the Pacific.",
+      "mean_logprob": -3.4446616172790527,
+      "sum_logprob": -10.333984851837158,
+      "n_tokens": 3
+     },
+     {
+      "option": " the Atlantic.",
+      "mean_logprob": -3.6502660115559897,
+      "sum_logprob": -10.950798034667969,
+      "n_tokens": 3
+     },
+     {
+      "option": " the Indian.",
+      "mean_logprob": -5.680938243865967,
+      "sum_logprob": -17.0428147315979,
+      "n_tokens": 3
+     },
+     {
+      "option": " the Southern.",
+      "mean_logprob": -6.341254870096843,
+      "sum_logprob": -19.023764610290527,
+      "n_tokens": 3
+     }
+    ],
+    "correct_mean_logprob": -3.4446616172790527,
+    "margin": 0.205604394276937,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_30",
+    "lang": "en",
+    "category": "geography",
+    "prefix": "The continent on which the Sahara desert is located is",
+    "correct_option": " Africa.",
+    "scored": [
+     {
+      "option": " Asia.",
+      "mean_logprob": -5.793766498565674,
+      "sum_logprob": -11.587532997131348,
+      "n_tokens": 2
+     },
+     {
+      "option": " Europe.",
+      "mean_logprob": -5.266756057739258,
+      "sum_logprob": -10.533512115478516,
+      "n_tokens": 2
+     },
+     {
+      "option": " Australia.",
+      "mean_logprob": -5.703513145446777,
+      "sum_logprob": -11.407026290893555,
+      "n_tokens": 2
+     },
+     {
+      "option": " Africa.",
+      "mean_logprob": -4.803000211715698,
+      "sum_logprob": -9.606000423431396,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -4.803000211715698,
+    "margin": 0.46375584602355957,
+    "is_correct": true,
+    "is_correct_by_mean": true
+   },
+   {
+    "id": "en_31",
+    "lang": "en",
+    "category": "geography",
+    "prefix": "The number of continents on Earth is",
+    "correct_option": " seven.",
+    "scored": [
+     {
+      "option": " six.",
+      "mean_logprob": -5.523156404495239,
+      "sum_logprob": -11.046312808990479,
+      "n_tokens": 2
+     },
+     {
+      "option": " eight.",
+      "mean_logprob": -6.025015830993652,
+      "sum_logprob": -12.050031661987305,
+      "n_tokens": 2
+     },
+     {
+      "option": " seven.",
+      "mean_logprob": -6.391844272613525,
+      "sum_logprob": -12.78368854522705,
+      "n_tokens": 2
+     },
+     {
+      "option": " five.",
+      "mean_logprob": -6.178075790405273,
+      "sum_logprob": -12.356151580810547,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -6.391844272613525,
+    "margin": -0.8686878681182861,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_32",
+    "lang": "en",
+    "category": "math",
+    "prefix": "If you add 15 and 27, you get",
+    "correct_option": " 42.",
+    "scored": [
+     {
+      "option": " 52.",
+      "mean_logprob": -4.054321527481079,
+      "sum_logprob": -8.108643054962158,
+      "n_tokens": 2
+     },
+     {
+      "option": " 42.",
+      "mean_logprob": -4.088453054428101,
+      "sum_logprob": -8.176906108856201,
+      "n_tokens": 2
+     },
+     {
+      "option": " 32.",
+      "mean_logprob": -4.061040878295898,
+      "sum_logprob": -8.122081756591797,
+      "n_tokens": 2
+     },
+     {
+      "option": " 41.",
+      "mean_logprob": -4.213887453079224,
+      "sum_logprob": -8.427774906158447,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -4.088453054428101,
+    "margin": -0.034131526947021484,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   },
+   {
+    "id": "en_33",
+    "lang": "en",
+    "category": "math",
+    "prefix": "The smallest prime number is",
+    "correct_option": " two.",
+    "scored": [
+     {
+      "option": " two.",
+      "mean_logprob": -4.330815553665161,
+      "sum_logprob": -8.661631107330322,
+      "n_tokens": 2
+     },
+     {
+      "option": " three.",
+      "mean_logprob": -4.110147476196289,
+      "sum_logprob": -8.220294952392578,
+      "n_tokens": 2
+     },
+     {
+      "option": " five.",
+      "mean_logprob": -4.040608167648315,
+      "sum_logprob": -8.08121633529663,
+      "n_tokens": 2
+     },
+     {
+      "option": " seven.",
+      "mean_logprob": -4.329380035400391,
+      "sum_logprob": -8.658760070800781,
+      "n_tokens": 2
+     }
+    ],
+    "correct_mean_logprob": -4.330815553665161,
+    "margin": -0.2902073860168457,
+    "is_correct": false,
+    "is_correct_by_mean": false
+   }
+  ]
+ },
+ "timings": {
+  "convert": 0.0,
+  "load": 0.059546470642089844,
+  "ppl": 220.49071192741394,
+  "generations": 62.99717569351196,
+  "facts": 2.591456174850464
+ }
+}
