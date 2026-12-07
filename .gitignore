@@ -34,3 +34,155 @@ logs/
 *.tmp
 *.log
 !logs/.gitkeep
+
+# ===== О19/О20: расширенный ignore =====
+
+# Секреты (шире, чем только .env)
+.env*
+!.env.example
+
+# Виртуальные окружения (в т.ч. именованные .venv-gguf, .venv-dml)
+.venv*/
+**/.venv*/
+
+# Корпуса и источники данных - сотни гигабайт
+data/sources/
+data/wiki/
+data/binary/
+data/chat_*.jsonl
+data/*.jsonl
+data/**/*.jsonl
+data/*.json
+data/*.bak
+data/*.bak_*
+train2/corpus/
+train2/tokenizer/train_corpus.txt
+
+# Модели любых форматов
+*.gguf
+*.safetensors
+*.onnx
+*.parquet
+*.arrow
+models/
+
+# Вендорённый llama.cpp - ~1 ГБ, ему нечего делать в нашем репо
+train2/llama_src/
+
+# Конвертации чекпоинтов и рабочие артефакты eval
+train2/eval_77920/
+train2/evals/*/_work/
+train2/packed/
+train2/pilot_backup/
+train2/runs/
+train2/hf_stage/
+train2/hf_verify_dl/
+
+# Кэши и временное
+.cache/
+**/.cache/
+*.CORRUPTED_*
+*_tmp.*
+tmp/
+_scratch/
+_smoke/
+
+# Логи и резервные копии
+bot_log.txt
+bot_watchdog_log.txt
+*.log
+logs_*.txt
+train_log*.txt
+*.bak
+*.bak_*
+*.bak.*
+*.bak*
+
+# ===== О26: подготовка публичного репо =====
+
+# Резервные копии любых видов (build_balanced_dataset.py.bak_... и т.п.)
+*.bak_*
+*.bak.*
+*.bak
+*.orig
+*.rej
+*.old
+*~
+
+# Вложенные git-репозитории (git add -An ругается на них)
+refs/reasoning-from-scratch/
+train2/llama_repo/
+train2/llama_src/
+**/.gitmodules
+
+# Диагностические и одноразовые скрипты train2/
+train2/f_*.py
+train2/k_*.py
+train2/_*.py
+train2/_*.json
+train2/_*.txt
+train2/a[0-9]_*.py
+train2/b_*.py
+train2/c_*.py
+train2/d_*.py
+train2/e_*.py
+train2/o[0-9][0-9]_*_progress*.json
+train2/o21_leak_progress*.json
+train2/o2[0-9]_progress*.json
+
+# Отчёты и артефакты прогонов (не в репо)
+train2/*_progress*.json
+train2/progress.json
+train2/*.log
+train2/*.txt
+
+# A/B-логи и диагностика в корне репозитория
+/train_rag_v*_log.txt
+/when_eval*.txt
+/watch_promote_v*_log.txt
+/wait_ab_result.txt
+/ab_fast*.txt
+/ab_*_base.txt
+/_ab_*.txt
+/_fast_*.txt
+/_mem_block*.txt
+/ROOT_cmp_*.txt
+/DELETED_*.txt
+/MEMORY_NOTES_LOCAL.txt
+
+# Текстовые логи/выгрузки в корне (все *.txt кроме осмысленных документов)
+# см. исключение ниже для файлов, которые нужны в репо
+/*.txt
+!README.md
+!LICENSE
+!MEMORY_UPDATE_2026-09-06.md
+!PLAN.md
+!USER_NOTES.md
+!HARD_BANS.md
+
+# Локальные базы и артефакты агента
+osa_agent/data/
+osa_agent/**/*.sqlite3
+*.sqlite3
+
+# HTML/скачанные артефакты разведки
+*.html
+/*.xml
+train2/*.html
+train2/*.xml
+
+# Базовые модели и веса
+models/
+checkpoints/
+checkpoints_backup/
+/results/
+
+# Токенизатор Qwen (7 МБ tokenizer.json) - вес модели, не код
+tokenizer/qwen/
+
+# Kaggle: рабочие копии ноутбуков
+kaggle/*.bak_*
+kaggle/_probe_cpu/
+kaggle/code_dataset/
+kaggle/mem_probe_kernel/
+kaggle/mem_probe.ipynb
