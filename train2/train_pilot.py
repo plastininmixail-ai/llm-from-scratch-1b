@@ -64,6 +64,29 @@ import torch.nn.functional as F
 T2 = Path(__file__).resolve().parent
 PACKED = T2 / "packed"
 
+
+# ---- О27: ЗАЩИТА ОТ ДВОЙНОГО ЗАПУСКА ----
+# 05.12 два прогона Kaggle шли одновременно в один HF-репо чекпоинтов
+# (застрявший в очереди #22 + перезапуск #23): сожгли всю квоту GPU и
+# раздули хранилище HF. Модуль o27_run_lock даёт run_id, лок на
+# репозиторий (run_lock.json) и сторож хранилища.
+try:
+    import o27_run_lock as O27
+    _O27_AVAILABLE = True
+except Exception as _o27_err:  # noqa: BLE001
+    O27 = None
+    _O27_AVAILABLE = False
+    _O27_ERR = f"{type(_o27_err).__name__}: {_o27_err}"
+
+# Ящики для обмена между функциями и main()
+_o27_step_box = [0]
+_o27_run_id_box = [None]
+_o27_lock_box = [None]
+_o27_parent_run_id_box = [None]
+_o27_stop_reason = [None]
+
+# Длина буфера для broadcast run_id между рангами
+_O27_RID_LEN = 96
 STOP = False
 _SIG = {"name": None}
 
@@ -311,12 +334,15 @@ class Prefetcher:
                 return
             mix, bs, seq, rng = item
             inp, tgt, picks = mix.sample_batch(bs, seq, rng)
-            if self.pin and torch.cuda.is_available():
-                try:
-                    inp = inp.pin_memory()
-                    tgt = tgt.pin_memory()
-                except Exception:
-                    pass
+            # ---- О31: CUDA В ФОНОВОМ ПОТОКЕ ЗАПРЕЩЕНА ----
+            # Раньше здесь был inp.pin_memory() - вызов CUDA API
+            # (cudaHostAlloc) из НЕ главного потока. Такой поток держит
+            # GIL внутри CUDA-вызова, и если в этот момент главный
+            # поток стоит в коллективе NCCL, сторож ProcessGroupNCCL не
+            # может получить GIL и роняет прогон:
+            #   "watchdog got stuck ... another thread holding the GIL
+            #    inside a CUDA api"
+            # Пины делает ГЛАВНЫЙ поток в get().
             self._done.put((inp, tgt, picks))
 
     def submit(self, mix, batch_size, seq_len, rng):
@@ -326,7 +352,15 @@ class Prefetcher:
 
     def get(self):
         self._ensure()
-        return self._done.get()
+        inp, tgt, picks = self._done.get()
+        # ---- О31: pin_memory делает ГЛАВНЫЙ поток (см. _worker) ----
+        if self.pin and torch.cuda.is_available():
+            try:
+                inp = inp.pin_memory()
+                tgt = tgt.pin_memory()
+            except Exception:
+                pass
+        return inp, tgt, picks
 
 
 class Mixture:
@@ -535,7 +569,7 @@ def may_squash(repo_id):
 
 
 def upload_ckpt_to_hf(repo, ckpt_path, step, tokens_seen, progress=None,
-                       ckpt_keep=2):
+                       ckpt_keep=2, lock=None):
     """
     Выгрузить чекпоинт в ПРИВАТНЫЙ HF model-репозиторий.
 
@@ -598,6 +632,17 @@ def upload_ckpt_to_hf(repo, ckpt_path, step, tokens_seen, progress=None,
                   f"НЕ ЗАЛИВАЮ.", flush=True)
             return 3
 
+        # ---- О27: ПЕРЕД загрузкой - лок и хранилище ----
+        # Вторая линия защиты (первая - в цикле обучения). Здесь
+        # проверяем непосредственно перед upload_folder: если лок
+        # перехвачен - НЕ грузим и НЕ удаляем ничего.
+        if lock is not None:
+            lock.check_before_upload(step=step)
+            _ok, _used, _lower, _msg = lock.check_storage(step=step)
+            if not _ok:
+                print(f"HF STORAGE GUARD: загрузка запрещена ({_msg})",
+                      flush=True)
+                raise O27.StorageGuardError(_msg)
         # --- загрузка: только сам чекпоинт + маленький json ---
         tmp = Path(tempfile.mkdtemp())
         try:
@@ -605,10 +650,16 @@ def upload_ckpt_to_hf(repo, ckpt_path, step, tokens_seen, progress=None,
             # find_latest_ckpt_in_hf() находит последний чекпоинт.
             fname = f"checkpoint_{step}.pt"
             shutil.copy2(str(ckpt_path), str(tmp / fname))
-            (tmp / "ckpt_meta.json").write_text(_json.dumps({
+            # ---- О27: run_id в метаданных чекпоинта ----
+            _ck_meta = {
                 "step": step, "tokens_seen": tokens_seen,
                 "saved_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-            }, indent=1), encoding="utf-8")
+            }
+            if _o27_run_id_box[0]:
+                _ck_meta["run_id"] = _o27_run_id_box[0]
+                _ck_meta["parent_run_id"] = _o27_parent_run_id_box[0]
+            (tmp / "ckpt_meta.json").write_text(
+                _json.dumps(_ck_meta, indent=1), encoding="utf-8")
             # ---- О10: progress.json - чтобы следить за прогоном без
             # лога Kaggle. Маленький файл, перезаписывается при каждой
             # выгрузке чекпоинта. БЕЗ токенов и БЕЗ путей. ----
@@ -647,10 +698,29 @@ def upload_ckpt_to_hf(repo, ckpt_path, step, tokens_seen, progress=None,
                 (tmp / "progress.json").write_text(
                     _json.dumps(prog, indent=1, ensure_ascii=False),
                     encoding="utf-8")
-            api.upload_folder(
-                folder_path=str(tmp), repo_id=rid, repo_type="model",
-                token=tok, allow_patterns=["*"],
-                commit_message=f"О5: чекпоинт шага {step}")
+            # ---- О27: run_lock.json ЕДЕТ В ТОМ ЖЕ КОММИТЕ ----
+            # Экономия rate limit: HF даёт 128 коммитов/час. Загрузка
+            # чекпоинта и так создаёт коммит - кладём в него
+            # свежий лок. Тогда отдельный heartbeat-коммит не нужен.
+            if lock is not None:
+                _lp = lock.lock_payload(step)
+                (tmp / "run_lock.json").write_text(
+                    json.dumps(_lp, indent=1, ensure_ascii=False),
+                    encoding="utf-8")
+                lock._last_upload = time.time()
+            # ---- О27: МЬЮТЕК на запись в репозиторий ----
+            # Загрузка чекпоинта и запись лока (heartbeat) - это
+            # git-операции в ОДНОМ репозитории HF. Если они идут
+            # одновременно, вторая зависает на .git-lock НАВСЕГДА
+            # (наблюдалось: воркер загрузки висел, ранги расходились).
+            # Один мьютекс на все записи - зависания нет.
+            _repo_mtx = (lock.repo_write_lock()
+                         if lock is not None else _NullMtx())
+            with _repo_mtx:
+                api.upload_folder(
+                    folder_path=str(tmp), repo_id=rid, repo_type="model",
+                    token=tok, allow_patterns=["*"],
+                    commit_message=f"О5: чекпоинт шага {step}")
             # ---- О13: ЗАМЕР ВРЕМЕНИ ЗАЛИВКИ ----
             dt = time.time() - t_start
             mb = (Path(ckpt_path).stat().st_size / (1024 ** 2)
@@ -672,6 +742,10 @@ def upload_ckpt_to_hf(repo, ckpt_path, step, tokens_seen, progress=None,
             #      "будущие" не трогаем - вдруг кто-то залил вручную);
             #   4) если в репо уже <= keep_n файлов - ничего не удаляем.
             try:
+                # ---- О27: перед УДАЛЕНИЕМ старых чекпоинтов ----
+                # Если лок перехвачен - не удаляем чужое.
+                if lock is not None:
+                    lock.check_before_upload(step=step)
                 keep_n = max(1, int(ckpt_keep))
                 cur_step = int(step)
                 cks_all = [(int(f.split("_")[-1].split(".")[0]), f)
@@ -703,6 +777,9 @@ def upload_ckpt_to_hf(repo, ckpt_path, step, tokens_seen, progress=None,
             # (~100 ГБ) забьётся лишними чекпоинтами и выгрузки начнут
             # падать с 403.
             if deleted_any:
+                # ---- О27: перед SQUASH - лок всё ещё наш? ----
+                if lock is not None:
+                    lock.check_before_upload(step=step)
                 squash_hf_history(api, rid)
             else:
                 print("  squash не нужен (старые чекпоинты не удалялись)",
@@ -711,6 +788,13 @@ def upload_ckpt_to_hf(repo, ckpt_path, step, tokens_seen, progress=None,
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     except Exception as e:
+        # ---- О31 (Фил): перехват лока / переполнение -> штатный стоп ----
+        if O27 is not None and isinstance(
+                e, (O27.RunLockError, O27.StorageGuardError)):
+            _o27_stop_reason[0] = str(e)
+            print(f"О27 [фон]: загрузка запрещена, прогон остановится "
+                  f"штатно: {str(e)[:300]}", flush=True)
+            return 5
         # ---- О15 (п.3): ГРОМКИЙ СИГНАЛ КВОТЫ ----
         # 403 "Private storage limit reached" - это НЕ обычная ошибка
         # выгрузки: она повторяется на КАЖДОМ чекпоинте и тикает в
@@ -760,9 +844,13 @@ class BackgroundUploader:
     Таймаут NCCL дополнительно увеличен (см. init_process_group).
     """
 
-    def __init__(self, repo, ckpt_keep=2):
+    def __init__(self, repo, ckpt_keep=2, lock=None):
         self.repo = repo
         self.ckpt_keep = ckpt_keep
+        # ---- О27: лок на репозиторий (проверка перед каждой загрузкой) ----
+        # ВНИМАНИЕ: поле называется run_lock, а не lock - ниже self.lock
+        # это threading.Lock (защита очереди), он уже занят.
+        self.run_lock = lock
         self.thread = None
         self.lock = threading.Lock()
         self._pending = []          # готовые к загрузке каталоги
@@ -779,7 +867,18 @@ class BackgroundUploader:
         """
         Поставить чекпоинт в очередь на выгрузку. НЕ блокирует.
 
-        Возвращает True, если загрузка поставлена в очередь.
+        О31: РАНЬШЕ submit() блокировал ГЛАВНЫЙ поток rank0:
+          * _wait_prev() - join() фонового потока до 3600 с;
+          * shutil.copy2() - копия ~1,8 ГБ.
+        Пока rank0 стоял в submit(), rank1 ждал его в barrier()/all_reduce,
+        то есть в коллективе NCCL. Это и есть зависание после
+        "checkpoint saved at step N".
+
+        ТЕПЕРЬ submit() только кладёт запись в очередь (микросекунды).
+        Копию файла и ожидание предыдущей загрузки делает ФОНОВЫЙ
+        поток. Очередь обрабатывается ОДНИМ потоком последовательно,
+        поэтому две загрузки в один репозиторий по-прежнему не
+        пересекаются (git-лок HF не нужен).
         """
         try:
             ckpt_path = str(ckpt_path)
@@ -787,16 +886,11 @@ class BackgroundUploader:
                 print(f"!!! фоновая выгрузка: файл не найден "
                       f"{Path(ckpt_path).name}", flush=True)
                 return False
-            # Ждём окончания ПРЕДЫДУЩЕЙ загрузки: две одновременные
-            # загрузки в один репозиторий конфликтуют по git-локу.
-            self._wait_prev()
-            # Копия делается ЗДЕСЬ (быстро, локально), в отдельный
-            # каталог - исходный чекпоинт не блокируется.
-            tmp = Path(tempfile.mkdtemp(prefix="osa_up_"))
-            shutil.copy2(ckpt_path, str(tmp / f"checkpoint_{step}.pt"))
             size_mb = (Path(ckpt_path).stat().st_size / (1024 ** 2))
             with self.lock:
-                self._pending.append((tmp, step, tokens_seen,
+                # О31 (Фил): кортеж обязан совпадать с распаковкой в
+                # _worker (src, snap, step, ...); snap=None -> копия src.
+                self._pending.append((ckpt_path, None, step, tokens_seen,
                                       progress or {}, size_mb))
             self._start_worker()
             print(f"  фоновая выгрузка поставлена в очередь: шаг {step} "
@@ -808,14 +902,8 @@ class BackgroundUploader:
             return False
 
     def _wait_prev(self):
-        """Дождаться окончания предыдущей загрузки (если шла)."""
-        t = self.thread
-        if t is not None and t.is_alive():
-            print("  жду окончания предыдущей выгрузки в HF...", flush=True)
-            t.join(timeout=3600)
-            if t.is_alive():
-                print("!!! предыдущая выгрузка не завершилась за час - "
-                      "продолжаю", flush=True)
+        """О31: больше НЕ вызывается из главного потока (см. submit)."""
+        return
 
     def _start_worker(self):
         with self.lock:
@@ -831,13 +919,37 @@ class BackgroundUploader:
                 if not self._pending:
                     self.thread = None
                     return
-                tmp, step, tokens_seen, progress, size_mb = self._pending.pop(0)
+                (src, snap, step, tokens_seen, progress,
+                 size_mb) = self._pending.pop(0)
+            # ---- О31: копия файла - ЗДЕСЬ, в фоновом потоке ----
+            # Раньше shutil.copy2(~1,8 ГБ) делал ГЛАВНЫЙ поток rank0,
+            # и rank1 в это время стоял в коллективе NCCL.
+            tmp = None
+            try:
+                if snap and Path(snap).exists():
+                    src_to_copy = str(snap)
+                else:
+                    src_to_copy = str(src)
+                tmp = Path(tempfile.mkdtemp(prefix="osa_up_"))
+                shutil.copy2(src_to_copy,
+                             str(tmp / f"checkpoint_{step}.pt"))
+            except Exception as e:
+                self.fail_streak += 1
+                self.last_error = f"копия чекпоинта: {type(e).__name__}: " \
+                                  f"{str(e)[:200]}"
+                _HF_UPLOAD_STATE["status"] = "error"
+                print(f"!!! [фон] не удалось скопировать чекпоинт шага "
+                      f"{step}: {self.last_error}", flush=True)
+                if tmp is not None:
+                    shutil.rmtree(str(tmp), ignore_errors=True)
+                continue
             t0 = time.time()
             _HF_UPLOAD_STATE["status"] = "pending"
             try:
                 rc = upload_ckpt_to_hf(self.repo, tmp / f"checkpoint_{step}.pt",
                                        step, tokens_seen, progress=progress,
-                                       ckpt_keep=self.ckpt_keep)
+                                       ckpt_keep=self.ckpt_keep,
+                                       lock=self.run_lock)
                 dt = time.time() - t0
                 if rc == 0:
                     self.fail_streak = 0
@@ -1100,6 +1212,225 @@ def step_rng(seed, step, rank):
 
 
 # ------------------------------------------------------------------ main
+def _o27_token(a):
+    """Токен HF для операций с локом. Значение НЕ печатается."""
+    name = getattr(a, "hf_token_env", "HF_TOKEN") or "HF_TOKEN"
+    tok = os.environ.get(name)
+    if not tok:
+        try:
+            tok = hf_token()
+        except Exception:
+            tok = None
+    return tok
+
+
+def o27_broadcast_decision(local_ok, local_msg):
+    """
+    О27: рассылить решение «можно ли начинать» ВСЕМ рангам.
+
+    all_reduce с MIN по флагу: если хотя бы один ранг не смог
+    захватить лок - останавливаются ВСЕ. Иначе rank1 пошёл бы учиться
+    и писать в репозиторий, куда пишет чужой прогон.
+
+    ВАЖНО: все ранги должны иметь ОДИН И ТОТ ЖЕ run_id. Иначе rank1
+    проверит лок и увидит "не мой run_id" - то есть сам себя
+    заблокирует. Поэтому run_id рассылается через broadcast
+    (значение rank0 побеждает).
+    """
+    if not (DDP["enabled"] and dist.is_initialized()):
+        return bool(local_ok), (local_msg or "")
+    # ---- КРИТИЧНЫЙ БАГ (исправлен): операция была MIN ----
+    # Флаг "плохо" = 1, флаг "хорошо" = 0. При MIN любой ранг с
+    # флагом 0 (то есть НОРМАЛЬНЫЙ) делал итог 0 -> все ранги
+    # решали "можно начинать", даже если rank0 честно упал с
+    # "RUN LOCK HELD". То есть в DDP-режиме (ровно тот случай,
+    # где защита нужна - две Kaggle-сессии) блокировка НЕ
+    # срабатывала. Нужен MAX: итог 1 = "хоть кто-то не смог".
+    t = torch.tensor([0 if local_ok else 1], dtype=torch.int64)
+    if torch.cuda.is_available():
+        t = t.cuda(DDP["local_rank"])
+    dist.all_reduce(t, op=dist.ReduceOp.MAX)
+    ok = bool(t[0].item() == 0)
+    # ---- СООБЩЕНИЕ: рангам нужен текст отказа ----
+    # Раньше текст знал только rank0; остальные получали пустую
+    # строку и не понимали причину остановки.
+    msg = local_msg if (not ok and local_msg) else ""
+    _msgs = [None] * DDP["world_size"]
+    try:
+        dist.all_gather_object(_msgs, msg)
+    except Exception:
+        _msgs = [msg]
+    if not ok:
+        msg = next((m for m in _msgs if m), msg or "лок занят")
+    # ---- broadcast run_id от rank0 ко всем ----
+    # rank0 - единственный, кто знает run_id (он его сгенерировал).
+    # Остальные ранги получают его через broadcast байтов.
+    _chars = torch.zeros(_O27_RID_LEN, dtype=torch.int64)
+    if torch.cuda.is_available():
+        _chars = _chars.cuda(DDP["local_rank"])
+    if is_main():
+        _src = list((_o27_run_id_box[0] or "").encode("utf-8")[:_O27_RID_LEN])
+        for _i, _b in enumerate(_src):
+            _chars[_i] = _b
+    dist.broadcast(_chars, src=0)
+    if not is_main():
+        try:
+            _o27_run_id_box[0] = bytes(
+                [int(x) for x in _chars.tolist()]
+            ).decode("utf-8").rstrip(chr(0)).strip()
+        except Exception:
+            pass
+    return ok, msg
+
+
+def o27_setup(a, resume_ck):
+    """
+    О27: подготовить run_id и лок на репозиторий чекпоинтов.
+
+    Возвращает (run_id, lock) либо (run_id, None), если лок выключен
+    или модуль недоступен.
+
+    Лок захватывает ТОЛЬКО rank0, но решение рассылается всем рангам
+    (через o27_broadcast_decision): если лок занят - падают ВСЕ ранги.
+    """
+    if not _O27_AVAILABLE:
+        # ---- П.1: БОЕВОЙ РЕЖИМ - ПАДАЕМ, А НЕ ПРОДОЛЖАЕМ ----
+        # Тихий провал ("защита ВЫКЛЮЧЕНА" и идём дальше) - это ровно
+        # тот отказ, от которого мы защищаемся: прогон пошёл бы писать
+        # в репозиторий чекпоинтов, куда пишет другой прогон.
+        # Поэтому: если задан репозиторий для чекпоинтов (боевой
+        # режим) и модуль недоступен - ГРОМКО падаем ДО обучения.
+        # Обход - ТОЛЬКО явным флагом --no-run-lock.
+        if getattr(a, "hf_repo", None) and not getattr(a, "no_run_lock", False):
+            msg = (f"*** СТОП: модуль o27_run_lock недоступен ({_O27_ERR}). "
+                   f"Задан репозиторий чекпоинтов ({a.hf_repo}), значит "
+                   f"это боевой режим - защита от двойного запуска "
+                   f"ОБЯЗАТЕЛЬНА. Без неё два прогона могут писать в "
+                   f"один репозиторий (инцидент 05.12: сожжена квота "
+                   f"GPU + раздуто хранилище HF). НЕ НАЧИНАЮ обучение. "
+                   f"Чтобы обойти осознанно - укажи --no-run-lock.")
+            print(msg, flush=True)
+            raise SystemExit(msg)
+        print("*** ВНИМАНИЕ: модуль o27_run_lock недоступен "
+              f"({_O27_ERR}). Защита от двойного запуска ВЫКЛЮЧЕНА "
+              f"(явный --no-run-lock или репозиторий не задан).",
+              flush=True)
+        return (a.run_id or "no-lock"), None
+
+    # ---- пороги: CLI-аргументы важнее env-переменных ----
+    # env нужен для ТЕСТОВ (подставить маленький порог), CLI - для
+    # боевого прогона с явными значениями.
+    if getattr(a, "lock_stale_min", None) is not None:
+        O27.STALE_MIN = float(a.lock_stale_min)
+    if getattr(a, "lock_wait_s", None) is not None:
+        O27.LOCK_WAIT_S = float(a.lock_wait_s)
+    if getattr(a, "lock_hb_every_s", None) is not None:
+        O27.HB_EVERY_S = float(a.lock_hb_every_s)
+    if getattr(a, "hf_warn_gb", None) is not None:
+        O27.WARN_GB = float(a.hf_warn_gb)
+    if getattr(a, "hf_stop_gb", None) is not None:
+        O27.STOP_GB = float(a.hf_stop_gb)
+    print(f"О27: пороги stale={O27.STALE_MIN:.0f} мин wait={O27.LOCK_WAIT_S:.0f} с "
+          f"hb={O27.HB_EVERY_S:.0f} с warn={O27.WARN_GB:.0f} ГБ "
+          f"stop={O27.STOP_GB:.0f} ГБ", flush=True)
+
+    run_id = a.run_id or O27.make_run_id()
+    parent_run_id = None
+    if resume_ck is not None:
+        parent_run_id = (resume_ck.get("meta", {}) or {}).get("run_id")
+    _o27_parent_run_id_box[0] = parent_run_id
+    # ВАЖНО: run_id генерирует ТОЛЬКО rank0 (main). Остальные ранги
+    # получат его через broadcast в o27_broadcast_decision - иначе
+    # у каждого ранга будет свой run_id, и rank1 увидит в локе
+    # "чужой" run_id, то есть сам себя заблокирует.
+    if not is_main():
+        run_id = "(pending)"
+
+    print(f"О27 RUN_ID: {run_id}", flush=True)
+    print(f"О27 RUN_ID: host={O27.host_name()} utc={O27._utc_now()} "
+          f"kernel_run_type="
+          f"{os.environ.get('KAGGLE_KERNEL_RUN_TYPE', '-')}", flush=True)
+    # ВАЖНО: run_id кладём в общий ящик ДО broadcast - иначе rank0
+    # отправит в коллектив пустой буфер, и остальные ранги не узнают
+    # свой run_id (останется "(pending)").
+    _o27_run_id_box[0] = run_id
+    if parent_run_id:
+        print(f"О27 PARENT_RUN_ID: {parent_run_id} (resume из чекпоинта)",
+              flush=True)
+
+    if not a.hf_repo or a.no_run_lock:
+        print("О27: лок выключен (нет --hf-repo или --no-run-lock)",
+              flush=True)
+        return run_id, None
+
+    lock = O27.RunLock(repo_id=a.hf_repo, run_id=run_id, enabled=True,
+                       token=_o27_token(a))
+    local_ok = True
+    local_msg = ""
+    if is_main():
+        try:
+            lock.acquire()
+        except O27.RunLockError as e:
+            local_ok = False
+            local_msg = str(e)
+        except Exception as e:
+            local_ok = False
+            local_msg = f"{type(e).__name__}: {str(e)[:300]}"
+    ok_all, msg_all = o27_broadcast_decision(local_ok, local_msg)
+    if not ok_all:
+        # ---- ГРОМКОЕ ПАДЕНИЕ ДО ОБУЧЕНИЯ ----
+        # Требование ТЗ: "RUN LOCK HELD by <run_id>, heartbeat N min
+        # ago" и никакой записи в репозиторий.
+        _why = msg_all or "лок занят другим прогоном"
+        print(f"*** СТОП: {_why}", flush=True)
+        print("*** Прогон НЕ начинает обучение и НИЧЕГО не пишет "
+              "в репозиторий чекпоинтов.", flush=True)
+        raise SystemExit("О27 RUN LOCK: " + _why)
+    if is_main():
+        lock.start_heartbeat(step_getter=lambda: _o27_step_box[0])
+    return run_id, lock
+
+
+class _NullMtx:
+    """Заглушка контекст-менеджера (когда лок выключен)."""
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def o27_before_upload(lock, step):
+    """
+    О27: проверки ПЕРЕД загрузкой чекпоинта.
+
+    1) лок всё ещё наш? (иначе - НЕ грузим, НЕ удаляем, стоп)
+    2) хранилище не переполнено? (иначе - стоп)
+
+    Бросает O27.RunLockError / O27.StorageGuardError.
+    """
+    if lock is None:
+        return True
+    lock.check_before_upload(step=step)
+    ok, _used, _lower, msg = lock.check_storage(step=step)
+    if not ok:
+        raise O27.StorageGuardError(msg)
+    return True
+
+
+def o27_release(lock):
+    """Снять лок при штатном завершении."""
+    if lock is None:
+        return True
+    try:
+        return lock.release()
+    except Exception as e:
+        print(f"О27: не удалось снять лок: {type(e).__name__}: "
+              f"{str(e)[:200]}", flush=True)
+        return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=str(T2 / "checkpoints" / "pilot150m"))
@@ -1164,6 +1495,27 @@ def main():
                     help="мягкий лимит сессии: остановиться заранее с "
                          "сохранением (например 11.6 ч при лимите 12 ч)")
     # ---- О8: экономия памяти на T4 ----
+    # ---- О27: защита от двойного запуска ----
+    ap.add_argument("--run-id", default=None,
+                    help="идентификатор прогона (по умолчанию: uuid4 + "
+                         "kernel run type + UTC)")
+    ap.add_argument("--no-run-lock", action="store_true",
+                    help="отключить лок на репозиторий чекпоинтов "
+                         "(только для тестов; в бою лок обязателен)")
+    ap.add_argument("--lock-stale-min", type=float, default=None,
+                    help="возраст брошенного лока, после которого его можно "
+                         "забрать (минут; по умолчанию 30)")
+    ap.add_argument("--lock-wait-s", type=float, default=None,
+                    help="ожидание после захвата лока перед проверкой "
+                         "(секунд; по умолчанию 60) - защита от гонки")
+    ap.add_argument("--lock-hb-every-s", type=float, default=None,
+                    help="период heartbeat лока (секунд; по умолчанию 600)")
+    ap.add_argument("--hf-warn-gb", type=float, default=None,
+                    help="порог предупреждения о заполнении хранилища HF "
+                         "(ГБ; по умолчанию 80)")
+    ap.add_argument("--hf-stop-gb", type=float, default=None,
+                    help="порог остановки загрузок из-за хранилища HF "
+                         "(ГБ; по умолчанию 92)")
     ap.add_argument("--loss-chunk", type=int, default=1024,
                     help="сколько токенов обрабатывать за раз при "
                          "подсчёте потери (0 = без чанкинга). Чанки "
@@ -1748,6 +2100,12 @@ def main():
     loss_buf_n = 0
     loss_buf_pos = 0
     loss_last = None
+    # О31 (Фил): loss_avg100 задаётся только при логировании шага
+    # (step % log_every == 0). После resume с шага не кратного
+    # log_every (77920) чекпоинт 78000 наступал раньше первого лога ->
+    # UnboundLocalError у rank0 при сборке progress.json, rank1 ждал в
+    # barrier -> NCCL watchdog. Это и было "зависание" сессии 5.
+    loss_avg100 = None
     last_val = {}           # последний val loss по бакетам
     # ---- О14: какие бакеты валидации не удалось посчитать ----
     # Если список не пуст - в progress.json пишем val_status="missing"
@@ -1772,6 +2130,17 @@ def main():
     uploader = (BackgroundUploader(a.hf_repo, ckpt_keep=a.ckpt_keep)
                 if a.hf_repo else None)
 
+    # ---- О27: run_id + лок на репозиторий чекпоинтов ----
+    # ДЕЛАЕМ ДО обучения: если лок занят другим прогоном, падаем
+    # сейчас, не потратив ни минуты GPU-квоты.
+    _run_id, _lock = o27_setup(a, resume_ck)
+    _o27_run_id_box[0] = _run_id
+    _o27_lock_box[0] = _lock
+    # загрузчику нужен лок: он проверяет его перед КАЖДОЙ загрузкой
+    if uploader is not None:
+        uploader.run_lock = _lock
+    print(f"О27: run_id={_run_id} lock="
+          f"{'включён' if _lock else 'выключен'}", flush=True)
     # ---- О6: MFU и память GPU в логе ----
     # FLOPS на токен для transformer без dropout: C = 6N.
     # У dropout было бы 8N, но в конфиге dropout нет (проверено).
@@ -1858,7 +2227,25 @@ def main():
               "(изолировать его нельзя - он внутри backward)")
         return gpu_tot
 
+    # ---- О31 (Фил): СТЕКИ ПРИ ЗАВИСАНИИ ----
+    # Если шаг не завершился за OSA_STACKDUMP_S секунд (по умолчанию 420,
+    # раньше сторожа NCCL в 480 с), faulthandler из C-потока (без GIL)
+    # печатает стеки ВСЕХ потоков в stderr. Прогон не прерывается.
+    # 0 - выключено. Перевзводится в начале каждого шага.
+    import faulthandler as _o31_fh
+    import sys as _o31_sys
+    _o31_dump_s = int(os.environ.get("OSA_STACKDUMP_S", "420"))
+
+    def _o31_arm():
+        if _o31_dump_s > 0:
+            try:
+                _o31_fh.dump_traceback_later(_o31_dump_s, repeat=False,
+                                             file=_o31_sys.stderr, exit=False)
+            except Exception:
+                pass
+
     for step in range(start_step, total_steps):
+        _o31_arm()
         lr = opt.param_groups[0]["lr"]
         opt.zero_grad(set_to_none=True)
         # ---- О9: loss держим ТЕНЗОРОМ на устройстве ----
@@ -2222,6 +2609,25 @@ def main():
         # выйдет из цикла, а другой останется висеть в barrier.
         local_need_ck = (local_stop or (limit_hit is not None) or
                          (time.time() - last_ckpt) > a.ckpt_every_sec)
+        # ---- О27: проверка лока и хранилища ПЕРЕД сохранением/загрузкой ----
+        # Делаем ДО sync_decisions: тогда local_stop/local_reason попадут
+        # в коллектив и остановка разнесётся ВСЕМ рангам. Иначе rank1
+        # продолжил бы учиться и писать в репозиторий, куда пишет чужой
+        # прогон.
+        # Проверяем только когда шаг потенциально требует чекпоинта,
+        # иначе каждый шаг делал бы 1-2 HTTP-запроса.
+        _will_ck = bool(step_decided or local_need_ck)
+        if _o27_stop_reason[0] is not None:
+            # остановка уже объявлена в прошлом шаге - не продолжаем
+            local_stop = True
+            local_reason = 5
+        # О31 (Фил): сетевые проверки HF (лок/хранилище) БОЛЬШЕ НЕ
+        # делаются в главном потоке. Все 3 зависания сессии 5 начинались
+        # сразу после "checkpoint saved", когда rank0 в главном потоке
+        # ходил в HF, а rank1 стоял в коллективе. Проверка теперь только
+        # в фоновом загрузчике (upload_ckpt_to_hf); при перехвате лока
+        # или переполнении он ставит _o27_stop_reason, и остановка
+        # расходится всем рангам через sync_decisions на следующем шаге.
         # ---- О12: ОДИН коллектив согласует все решения ----
         need_ck, stop_agreed, stop_reason = sync_decisions(
             local_need_ck, local_stop, local_reason)
@@ -2243,6 +2649,10 @@ def main():
             stopped_by = stopped_by or "stop-file"
         elif stop_reason == 2:
             stop_agreed = True
+        elif stop_reason == 5:
+            # ---- О27: лок перехвачен или хранилище переполнено ----
+            stop_agreed = True
+            stopped_by = stopped_by or "o27-guard"
         if need_ck:
             # ---- О5: каждый ранк сохраняет СВОЙ чекпоинт (в свои
             # каталоги), иначе resume не восстановит оптимизатор ранка.
@@ -2325,6 +2735,10 @@ def main():
                         "tokens_per_step": TOKENS_PER_STEP,
                         # ---- О16: токены глобальные, выведены из шага ----
                         "tokens_scope": "global_derived",
+                        # ---- О27: идентификация прогона ----
+                        "run_id": _o27_run_id_box[0],
+                        "parent_run_id": _o27_parent_run_id_box[0],
+                        "run_lock_held": bool(_o27_lock_box[0]),
                     }
                     # ---- О13: ФОНОВАЯ выгрузка в HF ----
                     # Раньше заливка шла СИНХРОННО прямо здесь: rank0
@@ -2333,8 +2747,14 @@ def main():
                     # Если заливка дольше таймаута NCCL - rank1 падал и
                     # ронял весь прогон. Теперь заливка идёт в фоновом
                     # потоке: rank0 сразу идёт дальше, rank1 не ждёт.
-                    uploader.submit(rank_ckpt, step + 1, tok_seen,
-                                    progress=progress)
+                    # ---- О27: перед загрузкой - лок и хранилище ----
+                    # Лок перехвачен или хранилище переполнено:
+                    # НЕ грузим, НЕ удаляем, останавливаемся ШТАТНО.
+                    # О31 (Фил): проверка лока/хранилища - в фоне
+                    # (см. upload_ckpt_to_hf), не в главном потоке.
+                    if _o27_stop_reason[0] is None:
+                        uploader.submit(rank_ckpt, step + 1, tok_seen,
+                                        progress=progress)
             barrier()
             if stopped_by or STOP or stop_agreed:
                 stopped_by = (stopped_by or limit_hit or
@@ -2392,6 +2812,9 @@ def main():
         model.save_pretrained(str(out_dir / "hf"))
         print("HF saved:", out_dir / "hf", flush=True)
     barrier()
+
+    # ---- О27: снять лок при штатном завершении ----
+    o27_release(_o27_lock_box[0])
 
     if a.export_gguf:
         from o4_export_gguf import export_model
